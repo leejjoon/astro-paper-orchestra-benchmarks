@@ -1,0 +1,154 @@
+{
+  "section_plan": [
+    {
+      "section_title": "Observations",
+      "subsections": [
+        {
+          "subsection_title": "Summary",
+          "content_bullets": [
+            "The observing sample comprises 36 monitoring visits to a compact radio source across 11 months. A nearby check source was observed immediately after each visit. Weather losses created a long gap in the middle of the campaign. The receiver used two simultaneous frequency bands. Each visit included a short observation of the same flux standard. A hardware intervention separated the early and late observing blocks.",
+            "The correlator integration time is missing from the observing record. The central frequencies were 5.0 GHz and 8.0 GHz. Both series use the same time standard. Discuss cadence.png.",
+            "What was the integration time?"
+          ],
+          "claim_links": [
+            {
+              "kind": "source",
+              "evidence_ids": [
+                "p-42159682b701",
+                "p-ff67b589a1f2"
+              ]
+            },
+            {
+              "kind": "source",
+              "evidence_ids": [
+                "p-65d730aa46e2",
+                "f-e3a8edc5c256"
+              ]
+            },
+            {
+              "kind": "question",
+              "evidence_ids": []
+            }
+          ],
+          "citation_hints": []
+        }
+      ]
+    },
+    {
+      "section_title": "Methods",
+      "subsections": [
+        {
+          "subsection_title": "Summary",
+          "content_bullets": [
+            "We reduced the time series by applying gain solutions interpolated between calibrators. A fixed aperture was used in each band. The check source was processed independently. We divided the standard deviation of each series by its mean. No noise correction was made. Each visit contributes one point regardless of exposure length.",
+            "Uncertainties were estimated by resampling whole visits while preserving the pairing of the two bands. The gap was left empty and the cadence was not interpolated."
+          ],
+          "claim_links": [
+            {
+              "kind": "source",
+              "evidence_ids": [
+                "p-188589a6b698",
+                "p-d991ec97bafa"
+              ]
+            },
+            {
+              "kind": "source",
+              "evidence_ids": [
+                "p-51484130425e"
+              ]
+            }
+          ],
+          "citation_hints": []
+        }
+      ]
+    },
+    {
+      "section_title": "Results",
+      "subsections": [
+        {
+          "subsection_title": "Summary",
+          "content_bullets": [
+            "Modulation index for Low frequency target = 0.120 fraction. Modulation index for High frequency target = 0.071 fraction. Modulation index for Low frequency check = 0.018 fraction. Modulation index for High frequency check = 0.021 fraction. The standard errors of the low and high frequency target indices are 0.026 and 0.019 respectively. No standard errors were estimated for the check source. Discuss modulation.pdf. Discuss check.pdf."
+          ],
+          "claim_links": [
+            {
+              "kind": "source",
+              "evidence_ids": [
+                "p-39e3a9cf68e7",
+                "m-d3297b934803",
+                "p-2743386ac532",
+                "m-8150302bacc0",
+                "p-905463d0f156",
+                "m-6a2e49598535",
+                "p-102e82827bb1",
+                "m-562070bf9341",
+                "p-770ea876e9b6",
+                "f-ffe21ddb1b1e",
+                "f-e59a28ce26f9"
+              ]
+            }
+          ],
+          "citation_hints": []
+        }
+      ]
+    },
+    {
+      "section_title": "Discussion",
+      "subsections": [
+        {
+          "subsection_title": "Summary",
+          "content_bullets": [
+            "Intrinsic accretion fluctuations and interstellar scintillation remain plausible. The cadence gap limits the range of timescales that can be compared. The frequency dependence alone cannot select a mechanism. The check series does not constrain all propagation effects along the target sightline. A claim of periodicity or a causal lag would require additional observations."
+          ],
+          "claim_links": [
+            {
+              "kind": "source",
+              "evidence_ids": [
+                "p-9c9fc5bdbfef",
+                "p-673a5779da9c"
+              ]
+            }
+          ],
+          "citation_hints": []
+        }
+      ]
+    }
+  ],
+  "intro_related_work_plan": {
+    "introduction_strategy": {
+      "hook_hypothesis": "What could explain the variable compact radio source?",
+      "problem_gap_hypothesis": "Which observations would distinguish the competing explanations?",
+      "search_directions": [
+        "accretion noise",
+        "scintillation",
+        "variable compact radio source calibration uncertainties"
+      ]
+    },
+    "related_work_strategy": {
+      "overview": "Compare evidence for intrinsic accretion fluctuations and interstellar scintillation.",
+      "subsections": [
+        {
+          "subsection_title": "Intrinsic accretion fluctuations",
+          "methodology_cluster": "intrinsic accretion fluctuations",
+          "sota_investigation_mission": "Find observational tests of intrinsic accretion fluctuations.",
+          "limitation_hypothesis": "What limits sensitivity?",
+          "limitation_search_queries": [
+            "intrinsic accretion fluctuations observational limitations"
+          ],
+          "bridge_to_our_method": "Check which constraints apply to our observations."
+        },
+        {
+          "subsection_title": "Interstellar scintillation",
+          "methodology_cluster": "interstellar scintillation",
+          "sota_investigation_mission": "Find observational tests of interstellar scintillation.",
+          "limitation_hypothesis": "What limits sensitivity?",
+          "limitation_search_queries": [
+            "interstellar scintillation observational limitations"
+          ],
+          "bridge_to_our_method": "Check which constraints apply to our observations."
+        }
+      ]
+    }
+  },
+  "plotting_plan": []
+}

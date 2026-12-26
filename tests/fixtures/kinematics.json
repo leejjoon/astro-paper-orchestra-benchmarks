@@ -1,0 +1,154 @@
+{
+  "section_plan": [
+    {
+      "section_title": "Observations",
+      "subsections": [
+        {
+          "subsection_title": "Summary",
+          "content_bullets": [
+            "The observing sample contains 14 integral-field pointings across the central disk of a galaxy. A separate sky field was observed between adjacent exposures. The spectrograph covered the same wavelength interval at each pointing. The central field was observed twice with different rotator angles. The sky exposures show a weak residual close to the red wing.",
+            "The spectral resolving power is missing from the instrument record. The atmospheric seeing was 0.9 arcsec and the detector sampling was 0.2 arcsec per pixel. Discuss footprint.png.",
+            "What is the spectral resolution?"
+          ],
+          "claim_links": [
+            {
+              "kind": "source",
+              "evidence_ids": [
+                "p-13c2d60009e5",
+                "p-d226e9583d17"
+              ]
+            },
+            {
+              "kind": "source",
+              "evidence_ids": [
+                "p-48faf6267bbb",
+                "f-723ba31b4d51"
+              ]
+            },
+            {
+              "kind": "question",
+              "evidence_ids": []
+            }
+          ],
+          "citation_hints": []
+        }
+      ]
+    },
+    {
+      "section_title": "Methods",
+      "subsections": [
+        {
+          "subsection_title": "Summary",
+          "content_bullets": [
+            "We reduced the science cubes by fitting sky templates and subtracting a local stellar continuum. The velocity origin is the stellar systemic velocity. Negative offsets denote blueshifts. Each extraction used a fixed spatial mask. A narrow component was fitted first. We retained the residual wing only in spectra with a stable continuum on both sides of the line.",
+            "We also convolved a rotating disk model with the measured seeing profile. The comparison uses the same extraction mask. No deconvolution or correction for instrumental broadening was applied."
+          ],
+          "claim_links": [
+            {
+              "kind": "source",
+              "evidence_ids": [
+                "p-5f386cb35fb5",
+                "p-d2f114feda5b"
+              ]
+            },
+            {
+              "kind": "source",
+              "evidence_ids": [
+                "p-e8662e3836bd"
+              ]
+            }
+          ],
+          "citation_hints": []
+        }
+      ]
+    },
+    {
+      "section_title": "Results",
+      "subsections": [
+        {
+          "subsection_title": "Summary",
+          "content_bullets": [
+            "Velocity offset for Narrow component = +12.0 km/s. Velocity offset for Blue wing = -86.0 km/s. Velocity offset for Convolved disk = -58.0 km/s. Observed width for Blue wing = 104.0 km/s. The blue wing offset has a formal uncertainty of 14.0 km/s. This does not include uncertainty in the velocity origin. No uncertainty is available for the convolved disk prediction. Discuss profiles.pdf. Discuss disk.pdf."
+          ],
+          "claim_links": [
+            {
+              "kind": "source",
+              "evidence_ids": [
+                "p-6b8c6ce5705a",
+                "m-5d061c48ddfd",
+                "p-513e84f5aaa7",
+                "m-fc36379f3664",
+                "p-f667eb39e32e",
+                "m-2da3e7dc4940",
+                "p-74558b24c5ea",
+                "m-56acb3ebf676",
+                "p-179959a17c92",
+                "f-8de1d65976e9",
+                "f-96e6ab1adb9e"
+              ]
+            }
+          ],
+          "citation_hints": []
+        }
+      ]
+    },
+    {
+      "section_title": "Discussion",
+      "subsections": [
+        {
+          "subsection_title": "Summary",
+          "content_bullets": [
+            "An outflow and beam smearing of disk rotation remain viable explanations. The convolved disk is a prediction and the observed width still includes the instrument response. No mass flux was inferred. Independent constraints on the central rotation gradient would be needed before assigning a physical origin to the wing."
+          ],
+          "claim_links": [
+            {
+              "kind": "source",
+              "evidence_ids": [
+                "p-76e52b306716",
+                "p-7ab3c7719319"
+              ]
+            }
+          ],
+          "citation_hints": []
+        }
+      ]
+    }
+  ],
+  "intro_related_work_plan": {
+    "introduction_strategy": {
+      "hook_hypothesis": "What could explain the blue wing in a galaxy spectrum?",
+      "problem_gap_hypothesis": "Which observations would distinguish the competing explanations?",
+      "search_directions": [
+        "ionized outflows",
+        "beam smearing",
+        "blue wing in a galaxy spectrum calibration uncertainties"
+      ]
+    },
+    "related_work_strategy": {
+      "overview": "Compare evidence for ionized gas outflow and beam smearing of disk rotation.",
+      "subsections": [
+        {
+          "subsection_title": "Ionized gas outflow",
+          "methodology_cluster": "ionized gas outflow",
+          "sota_investigation_mission": "Find observational tests of ionized gas outflow.",
+          "limitation_hypothesis": "What limits sensitivity?",
+          "limitation_search_queries": [
+            "ionized gas outflow observational limitations"
+          ],
+          "bridge_to_our_method": "Check which constraints apply to our observations."
+        },
+        {
+          "subsection_title": "Beam smearing of disk rotation",
+          "methodology_cluster": "beam smearing of disk rotation",
+          "sota_investigation_mission": "Find observational tests of beam smearing of disk rotation.",
+          "limitation_hypothesis": "What limits sensitivity?",
+          "limitation_search_queries": [
+            "beam smearing of disk rotation observational limitations"
+          ],
+          "bridge_to_our_method": "Check which constraints apply to our observations."
+        }
+      ]
+    }
+  },
+  "plotting_plan": []
+}

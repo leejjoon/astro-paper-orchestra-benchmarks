@@ -1,0 +1,154 @@
+{
+  "section_plan": [
+    {
+      "section_title": "Observations",
+      "subsections": [
+        {
+          "subsection_title": "Summary",
+          "content_bullets": [
+            "The observing sample contains 27 fields selected from an optical catalogue. Only the central target in each field was included in the continuum stack. The selection is not volume limited. The fields were observed with the same interferometer configuration. A bright calibrator was observed before each science block. The shortest projected baseline is missing from the archive.",
+            "A small fraction of edge channels was flagged for interference. All fields have a common phase centre convention. The optical coordinates were held fixed in the stack.",
+            "What is the shortest baseline?"
+          ],
+          "claim_links": [
+            {
+              "kind": "source",
+              "evidence_ids": [
+                "p-35d0f9eb397b",
+                "p-2a34e799843c"
+              ]
+            },
+            {
+              "kind": "source",
+              "evidence_ids": [
+                "p-34404bc7b37d"
+              ]
+            },
+            {
+              "kind": "question",
+              "evidence_ids": []
+            }
+          ],
+          "citation_hints": []
+        }
+      ]
+    },
+    {
+      "section_title": "Methods",
+      "subsections": [
+        {
+          "subsection_title": "Summary",
+          "content_bullets": [
+            "We reduced the visibilities with a common gain solution and formed a native image and a tapered image. The retained bandwidth and phase calibration were identical between reductions. The images were registered to the catalogue positions and combined with inverse variance weights. The noise was estimated by repeating the stack at offset positions away from known sources.",
+            "Artificial extended sources were inserted in a copy of the visibilities. We measured the recovered flux fraction with the same aperture. These injections were excluded from the science stack. Discuss coverage.pdf."
+          ],
+          "claim_links": [
+            {
+              "kind": "source",
+              "evidence_ids": [
+                "p-e3e8e3eccd19",
+                "p-725ee76136cd"
+              ]
+            },
+            {
+              "kind": "source",
+              "evidence_ids": [
+                "p-cd4bfab8fac5",
+                "f-8a4c2e09b1c1"
+              ]
+            }
+          ],
+          "citation_hints": []
+        }
+      ]
+    },
+    {
+      "section_title": "Results",
+      "subsections": [
+        {
+          "subsection_title": "Summary",
+          "content_bullets": [
+            "Flux density upper limit for Native stack = 0.036 mJy. Flux density upper limit for Tapered stack = 0.051 mJy. Injected flux recovery for Native imaging = 43 %. Injected flux recovery for Tapered imaging = 78 %. Both flux bounds are 3 sigma upper limits from nondetections. Recovery fractions refer only to artificial sources. Absolute flux calibration uncertainty is excluded from the bounds. Discuss stack.png. Discuss injections.pdf."
+          ],
+          "claim_links": [
+            {
+              "kind": "source",
+              "evidence_ids": [
+                "p-6f4bcd0573f2",
+                "m-05115e37dadb",
+                "p-6a67c2d98677",
+                "m-c1c2d4a36c42",
+                "p-59a69a9c92b1",
+                "m-ce826131a61c",
+                "p-6559e3e87b91",
+                "m-3802ba49fe07",
+                "p-7520868e3eca",
+                "f-62e3df4f6ed5",
+                "f-035ae48a5abe"
+              ]
+            }
+          ],
+          "citation_hints": []
+        }
+      ]
+    },
+    {
+      "section_title": "Discussion",
+      "subsections": [
+        {
+          "subsection_title": "Summary",
+          "content_bullets": [
+            "Intrinsic faintness and spatial filtering remain competing interpretations. Recovery depends on the injected profile and cannot be applied as a universal correction to the sample. No individual detection or luminosity measurement is supported. The stack alone cannot establish the physical sizes of the targets."
+          ],
+          "claim_links": [
+            {
+              "kind": "source",
+              "evidence_ids": [
+                "p-064ea1f8b883",
+                "p-2d4d78760e12"
+              ]
+            }
+          ],
+          "citation_hints": []
+        }
+      ]
+    }
+  ],
+  "intro_related_work_plan": {
+    "introduction_strategy": {
+      "hook_hypothesis": "What could explain the continuum nondetection?",
+      "problem_gap_hypothesis": "Which observations would distinguish the competing explanations?",
+      "search_directions": [
+        "intrinsic faintness",
+        "spatial filtering",
+        "continuum nondetection calibration uncertainties"
+      ]
+    },
+    "related_work_strategy": {
+      "overview": "Compare evidence for intrinsically faint emission and interferometric spatial filtering.",
+      "subsections": [
+        {
+          "subsection_title": "Intrinsically faint emission",
+          "methodology_cluster": "intrinsically faint emission",
+          "sota_investigation_mission": "Find observational tests of intrinsically faint emission.",
+          "limitation_hypothesis": "What limits sensitivity?",
+          "limitation_search_queries": [
+            "intrinsically faint emission observational limitations"
+          ],
+          "bridge_to_our_method": "Check which constraints apply to our observations."
+        },
+        {
+          "subsection_title": "Interferometric spatial filtering",
+          "methodology_cluster": "interferometric spatial filtering",
+          "sota_investigation_mission": "Find observational tests of interferometric spatial filtering.",
+          "limitation_hypothesis": "What limits sensitivity?",
+          "limitation_search_queries": [
+            "interferometric spatial filtering observational limitations"
+          ],
+          "bridge_to_our_method": "Check which constraints apply to our observations."
+        }
+      ]
+    }
+  },
+  "plotting_plan": []
+}

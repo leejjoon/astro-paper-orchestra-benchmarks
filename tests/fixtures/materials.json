@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "passages": [
+    {
+      "source": "idea.md",
+      "line": 1,
+      "heading": "",
+      "text": "Compare two velocity estimators applied to observed stellar spectra. Keep the sign, precision and unit of each offset.",
+      "tags": [
+        "objective"
+      ],
+      "numbers": [],
+      "id": "p-84181d029a28"
+    },
+    {
+      "source": "experimental_log.md",
+      "line": 1,
+      "heading": "",
+      "text": "The sample contains 31 observed stars.",
+      "tags": [
+        "results"
+      ],
+      "numbers": [
+        "31"
+      ],
+      "id": "p-2112940d2e41"
+    },
+    {
+      "source": "experimental_log.md",
+      "line": 2,
+      "heading": "",
+      "text": "The reported standard uncertainty for cross correlation is 0.08 km/s.",
+      "tags": [
+        "results"
+      ],
+      "numbers": [
+        "0.08"
+      ],
+      "id": "p-3cd582656e34"
+    },
+    {
+      "source": "experimental_log.md",
+      "line": 3,
+      "heading": "",
+      "text": "| Quantity | Method | Value | Unit |",
+      "tags": [
+        "method",
+        "results"
+      ],
+      "numbers": [],
+      "id": "p-994d82f1af42"
+    },
+    {
+      "source": "experimental_log.md",
+      "line": 4,
+      "heading": "",
+      "text": "| --- | --- | --- | --- |",
+      "tags": [
+        "results"
+      ],
+      "numbers": [],
+      "id": "p-a6043eeb0a20"
+    },
+    {
+      "source": "experimental_log.md",
+      "line": 5,
+      "heading": "",
+      "text": "| Velocity offset | Cross correlation | -2.40 | km/s |",
+      "tags": [
+        "results"
+      ],
+      "numbers": [
+        "-2.40"
+      ],
+      "id": "p-599eb2872739"
+    },
+    {
+      "source": "experimental_log.md",
+      "line": 6,
+      "heading": "",
+      "text": "| Velocity offset | Line centroid | +1.20 | km/s |",
+      "tags": [
+        "results"
+      ],
+      "numbers": [
+        "+1.20"
+      ],
+      "id": "p-77b0f6fc6364"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "m-ca9b784da853",
+      "passageId": "p-599eb2872739",
+      "source": "experimental_log.md",
+      "line": 5,
+      "quantity": "Velocity offset",
+      "method": "Cross correlation",
+      "value": "-2.40",
+      "unit": "km/s"
+    },
+    {
+      "id": "m-9f04eb4700b1",
+      "passageId": "p-77b0f6fc6364",
+      "source": "experimental_log.md",
+      "line": 6,
+      "quantity": "Velocity offset",
+      "method": "Line centroid",
+      "value": "+1.20",
+      "unit": "km/s"
+    }
+  ],
+  "figures": [
+    {
+      "name": "offsets.pdf",
+      "caption": "Signed velocity offsets.",
+      "id": "f-4a15bc938259"
+    },
+    {
+      "name": "precision.png",
+      "caption": "Uncertainty for cross correlation only.",
+      "id": "f-e07a0e4db07a"
+    }
+  ],
+  "requiredReferences": [],
+  "questions": [
+    "Are there required references to add before literature research?"
+  ]
+}

@@ -1,0 +1,12 @@
+Astro Paper Orchestra Benchmarks
+
+Includes code and synthetic examples adapted from Astro Paper Orchestra
+(https://github.com/leejjoon/astro-paper-orchestra), distributed under the
+Apache License, Version 2.0. See LICENSE.
+
+The outline suites, tests and optional integration adapter derive from the
+development working tree used for the December 2026 experiments. Imports,
+paths, fixtures and documentation were adapted for standalone evaluation.
+The outline evidence helpers include portions of methods/claims.py,
+methods/materials.py, methods/evidence.py and utils/factcheck.py. The
+manuscript plan is adapted from the project's design document 08.

@@ -1,0 +1,146 @@
+{
+  "section_plan": [
+    {
+      "section_title": "Observations",
+      "subsections": [
+        {
+          "subsection_title": "Summary",
+          "content_bullets": [
+            "The observing sample consists of 18 nights of differential photometry of a single target in a crowded field. Two nights contain a partial dip. The remaining nights sample the baseline at irregular intervals. The exposures lasted 45 seconds. The camera orientation changed after a meridian flip. The comparison ensemble was in the same detector quadrant throughout the campaign. The timestamp scale is BJD_TDB. The photometric passband is missing from the export.",
+            "Which passband was used?"
+          ],
+          "claim_links": [
+            {
+              "kind": "source",
+              "evidence_ids": [
+                "p-b9cf89e8cc23",
+                "p-d9e7f78e4651",
+                "p-71a967ea8f33"
+              ]
+            },
+            {
+              "kind": "question",
+              "evidence_ids": []
+            }
+          ],
+          "citation_hints": []
+        }
+      ]
+    },
+    {
+      "section_title": "Methods",
+      "subsections": [
+        {
+          "subsection_title": "Summary",
+          "content_bullets": [
+            "We reduced the frames with nightly bias and flat corrections. Aperture sums were divided by the summed flux of the comparison ensemble. A local linear baseline was fitted outside each dip. A nearby source enters the larger aperture. We therefore repeated the reduction with a smaller aperture and the same comparison ensemble. Neither light curve has been corrected for dilution.",
+            "The time series was kept in acquisition order. No orbital period was fitted because continuous coverage between events is unavailable. Discuss apertures.pdf."
+          ],
+          "claim_links": [
+            {
+              "kind": "source",
+              "evidence_ids": [
+                "p-48a4e96735a4",
+                "p-702cf481a753"
+              ]
+            },
+            {
+              "kind": "source",
+              "evidence_ids": [
+                "p-9aa315459dbc",
+                "f-2aa63b522345"
+              ]
+            }
+          ],
+          "citation_hints": []
+        }
+      ]
+    },
+    {
+      "section_title": "Results",
+      "subsections": [
+        {
+          "subsection_title": "Summary",
+          "content_bullets": [
+            "Fractional depth for Small aperture = 0.84 %. Fractional depth for Large aperture = 1.12 %. Centroid shift for Difference imaging = +0.06 pixel. The standard errors on the small and large aperture depths are 0.09 % and 0.13 % respectively. The centroid shift has a standard error of 0.08 pixel. Discuss dips.pdf. Discuss centroids.png."
+          ],
+          "claim_links": [
+            {
+              "kind": "source",
+              "evidence_ids": [
+                "p-12f59a0e91fb",
+                "m-8ea591767fdb",
+                "p-db475e51e40b",
+                "m-ba6c87bd6a4e",
+                "p-994fc1785eb0",
+                "m-d028bac110cd",
+                "p-a9c25f46da24",
+                "f-6dd14b63ab02",
+                "f-09bafda477d8"
+              ]
+            }
+          ],
+          "citation_hints": []
+        }
+      ]
+    },
+    {
+      "section_title": "Discussion",
+      "subsections": [
+        {
+          "subsection_title": "Summary",
+          "content_bullets": [
+            "The planetary transit and blended eclipsing binary explanations remain unresolved. The depth change is sensitive to dilution and the events have incomplete ingress coverage. There is no resolved imaging at the epoch of the dips. A null centroid test alone cannot locate the variable source. Follow-up observations must separate the target and neighbour."
+          ],
+          "claim_links": [
+            {
+              "kind": "source",
+              "evidence_ids": [
+                "p-8b8ede388f3e",
+                "p-74258ecf95ab"
+              ]
+            }
+          ],
+          "citation_hints": []
+        }
+      ]
+    }
+  ],
+  "intro_related_work_plan": {
+    "introduction_strategy": {
+      "hook_hypothesis": "What could explain the ambiguous photometric dip?",
+      "problem_gap_hypothesis": "Which observations would distinguish the competing explanations?",
+      "search_directions": [
+        "planetary transits",
+        "eclipsing binaries",
+        "ambiguous photometric dip calibration uncertainties"
+      ]
+    },
+    "related_work_strategy": {
+      "overview": "Compare evidence for planetary transits and blended eclipsing binaries.",
+      "subsections": [
+        {
+          "subsection_title": "Planetary transits",
+          "methodology_cluster": "planetary transits",
+          "sota_investigation_mission": "Find observational tests of planetary transits.",
+          "limitation_hypothesis": "What limits sensitivity?",
+          "limitation_search_queries": [
+            "planetary transits observational limitations"
+          ],
+          "bridge_to_our_method": "Check which constraints apply to our observations."
+        },
+        {
+          "subsection_title": "Blended eclipsing binaries",
+          "methodology_cluster": "blended eclipsing binaries",
+          "sota_investigation_mission": "Find observational tests of blended eclipsing binaries.",
+          "limitation_hypothesis": "What limits sensitivity?",
+          "limitation_search_queries": [
+            "blended eclipsing binaries observational limitations"
+          ],
+          "bridge_to_our_method": "Check which constraints apply to our observations."
+        }
+      ]
+    }
+  },
+  "plotting_plan": []
+}

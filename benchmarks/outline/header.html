@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>Paper Orchestra · Astronomy outline evaluation</title>
+<style>
+:root{color-scheme:light;--ink:#152f39;--muted:#4a626c;--blue:#134d62;--teal:#076354;--rule:#d5e0df;--paper:#fffefa}
+*{box-sizing:border-box}
+body{margin:0;background:#eff3f1;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1220px;margin:28px auto;padding:0 24px 62px}
+header,section{background:var(--paper);padding:32px 42px;border:1px solid var(--rule);margin:14px 0;border-radius:12px}
+header{background:#103445;color:#fffefa;border:0}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em;line-height:1.07}
+h1{font-size:clamp(36px,5vw,64px);margin:24px 0}
+h2{font-size:32px;margin:36px 0 18px}
+section>h2:first-child,small+h2{margin-top:6px}
+h4{margin:20px 0 8px}
+.kicker,small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:650}
+header small,.kicker{color:#a7e5da}
+p{max-width:88ch;margin:.6em 0 1em}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #487075;padding-top:20px;margin-top:28px;gap:16px}
+.metrics strong{font:40px/1.2 Georgia,serif;display:block}
+.metrics span{font:17px system-ui,sans-serif;color:#c9dfe1}
+.metrics small{font-size:11px;letter-spacing:.08em}
+.scroll{overflow-x:auto;margin:16px 0}
+table{width:100%;white-space:nowrap;border-collapse:collapse;font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+thead th{font-weight:550;color:var(--muted);text-align:inherit}
+tbody th{text-align:left}
+td,th{padding:9px 5px;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th[scope=row]{position:sticky;left:0;background:var(--paper)}
+tr:hover{background:#f2f6f6}
+.chip{font-size:12px;font-weight:600;display:inline-block;border-radius:5px;padding:5px 8px;text-decoration:none;text-align:center}
+td a.chip{width:100%}
+a.chip:hover,a.chip:focus{outline:2px solid var(--blue)}
+.pass{background:#c9efdf;color:#074e43}
+.review{background:#fff0c6;color:#714100}
+.cap{background:#f9ded2;color:#873715}
+.shape{background:#e3e3f6;color:#39396c}
+.failed{background:#f0d7e4;color:#812049}
+.good{color:#026550}
+.bad{color:#924413}
+.meta{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+details{border-top:1px solid var(--rule);padding:8px 0}
+summary{cursor:pointer;color:var(--blue);padding:6px 0}
+.record{scroll-margin-top:12px}
+.record>summary{display:grid;grid-template-columns:1fr 105px 80px;gap:12px;align-items:center}
+.record>summary b:before{content:"＋ ";font-weight:400}
+.record[open]>summary b:before{content:"− "}
+.record>summary span:last-child{text-align:right;font-size:14px}
+.record:target{border-top:3px solid var(--teal)}
+.body{padding:4px 20px 20px;border-left:3px solid var(--rule)}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:6px;list-style:none;margin:0;padding:0;font-size:14px}
+.checks strong{display:inline-block;width:62px}
+pre{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;background:#eff4f3}
+.claim{margin:10px 0;border:1px solid var(--rule);padding:14px 18px;border-radius:6px;overflow-wrap:anywhere}
+.claim p{margin:5px 0}
+.back{display:block;color:var(--teal);margin-top:12px}
+@media(max-width:780px){main{padding:0 8px}section,header{padding:16px}.metrics{grid-template-columns:1fr 1fr}.record>summary{grid-template-columns:1fr auto;overflow-wrap:anywhere}.record>summary span:last-child{display:none}.checks{grid-template-columns:1fr}.body{padding:4px 8px}.claim{padding:12px}.scroll{font-size:12px}}
+@media print{main{margin:0;padding:0}header,section{padding:10px;break-inside:avoid}table,td .chip{font-size:9px}.scroll{overflow:visible}*{print-color-adjust:exact}}
+</style>
+</head><body><main><header>

@@ -3,10 +3,12 @@
 **Keep author review enabled.** Rewriting two searches surfaced all four
 reference studies in this radial velocity example. Automatic selection allowed
 only the two instrument studies into the bibliography. Both stellar activity
-studies were still waiting for review.
+studies were still waiting for review. A [follow-up replay](#automatic-selection-recheck)
+resolved the synthetic false positive and increased the number of papers
+waiting for review in all three public searches.
 
 The [suite and replay instructions](../benchmarks/literature/README.md) describe
-the four target papers, author inputs, controls and date cutoff. The runs used
+the four target papers, author inputs, controls and date cutoff. The initial runs used
 `literature.discovery` v1 at benchmark commit `ce665fe`, Paper Orchestra
 `f735452` and Python 3.11.18. Both checkouts were clean. No model calls were made.
 
@@ -44,11 +46,38 @@ and hybrid trials had an ambiguous identity and is outside both counts.
 
 The original searches found only [SOAP 2.0](https://doi.org/10.1088/0004-637X/796/2/132)
 among the four targets. The rewrites also found [SOAP](https://doi.org/10.1051/0004-6361/201219115)
-and both instrument studies. The application requires an abstract and a shared
+and both instrument studies. The initial application required an abstract and a shared
 query term for automatic approval of search hits. Both SOAP records lacked
 abstracts in this snapshot. Combining the queries and following references
 added 31 pending decisions over the rewrites alone without recovering another
 target. Other hits may still be scientifically valuable.
+
+## Automatic selection recheck
+
+Paper Orchestra `6bd3837` evaluates each search separately. For example, when
+a query names HARPS, the automatic rule looks for HARPS in both title and
+abstract. For queries without such a name it requires a majority of the
+distinct search terms overall and at least two in the abstract.
+
+All four controlled cases passed. Automatic selection kept all four intended
+papers and withheld the synthetic graphite paper, raising precision from
+80% to 100% at unchanged 100% recall on this fixture.
+
+| Saved Crossref search | Eligible before → after | Pending before → after | Targets eligible in both runs |
+| --- | ---: | ---: | ---: |
+| Original queries | 5 → 2 | 14 → 17 | 0/4 |
+| Rewritten queries | 7 → 3 | 13 → 17 | 2/4 |
+| Both pairs plus references | 12 → 5 | 44 → 51 | 2/4 |
+
+The two instrument targets remained eligible in the rewritten and combined
+searches. The missing abstracts still prevented automatic selection of both
+activity targets. The stricter rule also withheld a potentially useful
+photometry paper that matched five of ten terms. Fewer approvals increase
+the review workload and do not establish better precision on real records.
+
+This offline replay used benchmark `4c757c4` and the unchanged v1 rubric.
+Both checkouts were clean. All seven input fingerprints matched the initial
+runs. The same cases informed the change, so this is a regression check.
 
 ## Limits and next test
 

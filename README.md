@@ -5,8 +5,9 @@ and papers behind it? This repository evaluates the [Astro Paper Orchestra workf
 one stage at a time and, eventually, as a complete manuscript.
 
 **Available today** · Four inventory cases and thirteen outline trials, including
-one repeat. The common commands export synthetic inputs and score saved JSON
-from any producer. Python 3.11 or newer is sufficient. No API keys, application
+one repeat, plus four literature discovery cases. The common commands export
+controlled inputs and score saved JSON from any producer.
+Python 3.11 or newer is sufficient. No API keys, application
 checkout, model calls or third-party packages are needed for offline scoring.
 
 ## Quick start
@@ -19,6 +20,7 @@ python3 -m benchmarks list
 python3 -m benchmarks export outline.extended band runs/band
 python3 -m benchmarks score outline.extended band tests/fixtures/band.json
 python3 -m benchmarks score materials.inventory velocity tests/fixtures/materials.json
+python3 -m benchmarks score literature.discovery assisted tests/fixtures/literature.json
 python3 -m unittest discover -s tests -b
 ```
 
@@ -39,7 +41,7 @@ as available.
 | --- | --- | --- |
 | [Materials](https://github.com/leejjoon/astro-paper-orchestra/issues/5) | Source coordinates, method and value pairs, signed precision, missing information | [Inventory v1](benchmarks/materials/README.md) |
 | [Outline](https://github.com/leejjoon/astro-paper-orchestra/issues/6) | Evidence links, scope, corrections, author questions, interpretation and proposed searches | [Short and extended v1](benchmarks/outline/README.md) |
-| [Literature research](https://github.com/leejjoon/astro-paper-orchestra/issues/3) | Discovery, deduplication, required papers, relevance and date cutoffs | Planned |
+| [Literature research](https://github.com/leejjoon/astro-paper-orchestra/issues/3) | Discovery, deduplication, required papers, relevance and date cutoffs | [Discovery v1](benchmarks/literature/README.md) |
 | [Related work](https://github.com/leejjoon/astro-paper-orchestra/issues/4) | Attribution and passage support for literature claims | Planned |
 | [Figures](https://github.com/leejjoon/astro-paper-orchestra/issues/7) | Numerical data, panel references, plot provenance and replacements | Planned |
 | [Writing](https://github.com/leejjoon/astro-paper-orchestra/issues/8) | Faithful manuscript sections, qualifiers and template integration | Planned |

@@ -1,0 +1,328 @@
+{
+  "reading_list": {
+    "mode": "assisted",
+    "cutoff": "2024-01",
+    "requests": [
+      {
+        "origin": "identifier",
+        "query": "doi:10.0000/unavailable",
+        "backend": "fixture",
+        "cutoff": "2024-01",
+        "keys": [],
+        "status": "no_matches"
+      },
+      {
+        "origin": "identifier",
+        "query": "doi:10.0000/ambiguous",
+        "backend": "fixture",
+        "cutoff": "2024-01",
+        "keys": [],
+        "status": "ambiguous",
+        "candidates": [
+          {
+            "ids": [
+              "doi:10.0000/ambiguous"
+            ],
+            "title": "Calibration A",
+            "year": "2020",
+            "date": "",
+            "authors": [],
+            "abstract": "",
+            "venue": ""
+          },
+          {
+            "ids": [
+              "doi:10.0000/ambiguous"
+            ],
+            "title": "Calibration B",
+            "year": "2021",
+            "date": "",
+            "authors": [],
+            "abstract": "",
+            "venue": ""
+          }
+        ]
+      },
+      {
+        "origin": "search",
+        "query": "HARPS radial velocities nightly zero point corrections",
+        "backend": "fixture",
+        "cutoff": "2024-01",
+        "section": "Introduction",
+        "question": "Why did the target velocity change between nights? Did a reference drift bias the fixed calibration?",
+        "keys": [
+          "ref9ba34f000678",
+          "ref1ec4fcb8e8ad",
+          "ref50a8af74b74d"
+        ],
+        "status": "ok"
+      },
+      {
+        "origin": "search",
+        "query": "stellar activity radial velocities spots plages",
+        "backend": "fixture",
+        "cutoff": "2024-01",
+        "section": "Related Work: Intrinsic variability",
+        "question": "Can surface activity mimic the remaining shift?",
+        "keys": [
+          "refdd30050b3d0b",
+          "ref9ba34f000678",
+          "ref29c4dc0d33af",
+          "ref05aa0f946290"
+        ],
+        "status": "ok"
+      },
+      {
+        "origin": "search",
+        "query": "stable comparison target null control",
+        "backend": "fixture",
+        "cutoff": "2024-01",
+        "section": "Introduction",
+        "question": "Author request",
+        "keys": [],
+        "status": "no_matches"
+      }
+    ],
+    "papers": {
+      "Etalon": {
+        "key": "Etalon",
+        "title": "New wavelength calibration for echelle spectrographs using Fabry-Pérot etalons",
+        "ids": [
+          "doi:10.1051/0004-6361/201833852"
+        ],
+        "sources": [
+          {
+            "origin": "author",
+            "reason": "must_cite.bib",
+            "identifiers": [
+              "doi:10.1051/0004-6361/201833852"
+            ],
+            "section": "Body",
+            "note": "Calibration method only."
+          }
+        ],
+        "issues": [],
+        "policy": "must_cite",
+        "decision_reason": "Required by the author library",
+        "sections": [
+          "Body"
+        ],
+        "notes": [
+          "Calibration method only."
+        ],
+        "eligible": true
+      },
+      "ref9ba34f000678": {
+        "ids": [
+          "doi:10.1051/0004-6361/201936686"
+        ],
+        "title": "Public HARPS radial velocity database corrected for systematic errors",
+        "key": "ref9ba34f000678",
+        "sources": [
+          {
+            "origin": "search",
+            "query": "HARPS radial velocities nightly zero point corrections",
+            "backend": "fixture",
+            "cutoff": "2024-01",
+            "section": "Introduction",
+            "question": "Why did the target velocity change between nights? Did a reference drift bias the fixed calibration?",
+            "rank": 1,
+            "identifiers": [
+              "doi:10.1051/0004-6361/201936686"
+            ],
+            "reason": "fixture result 1 for HARPS radial velocities nightly zero point corrections"
+          },
+          {
+            "origin": "search",
+            "query": "stellar activity radial velocities spots plages",
+            "backend": "fixture",
+            "cutoff": "2024-01",
+            "section": "Related Work: Intrinsic variability",
+            "question": "Can surface activity mimic the remaining shift?",
+            "rank": 2,
+            "identifiers": [
+              "doi:10.1051/0004-6361/201936686"
+            ],
+            "reason": "fixture result 2 for stellar activity radial velocities spots plages"
+          }
+        ],
+        "issues": [],
+        "policy": "pending_review",
+        "decision_reason": "Awaiting author review",
+        "sections": [
+          "Introduction",
+          "Related Work: Intrinsic variability"
+        ],
+        "notes": [],
+        "eligible": false
+      },
+      "ref1ec4fcb8e8ad": {
+        "ids": [
+          "doi:10.0000/graphite"
+        ],
+        "title": "Zero point corrections in graphite",
+        "key": "ref1ec4fcb8e8ad",
+        "sources": [
+          {
+            "origin": "search",
+            "query": "HARPS radial velocities nightly zero point corrections",
+            "backend": "fixture",
+            "cutoff": "2024-01",
+            "section": "Introduction",
+            "question": "Why did the target velocity change between nights? Did a reference drift bias the fixed calibration?",
+            "rank": 2,
+            "identifiers": [
+              "doi:10.0000/graphite"
+            ],
+            "reason": "fixture result 2 for HARPS radial velocities nightly zero point corrections"
+          }
+        ],
+        "issues": [],
+        "policy": "pending_review",
+        "decision_reason": "Awaiting author review",
+        "sections": [
+          "Introduction"
+        ],
+        "notes": [],
+        "eligible": false
+      },
+      "ref50a8af74b74d": {
+        "ids": [
+          "doi:10.1051/0004-6361/201833272"
+        ],
+        "title": "New wavelength calibration of the HARPS spectrograph",
+        "key": "ref50a8af74b74d",
+        "sources": [
+          {
+            "origin": "search",
+            "query": "HARPS radial velocities nightly zero point corrections",
+            "backend": "fixture",
+            "cutoff": "2024-01",
+            "section": "Introduction",
+            "question": "Why did the target velocity change between nights? Did a reference drift bias the fixed calibration?",
+            "rank": 3,
+            "identifiers": [
+              "doi:10.1051/0004-6361/201833272"
+            ],
+            "reason": "fixture result 3 for HARPS radial velocities nightly zero point corrections"
+          }
+        ],
+        "issues": [],
+        "policy": "pending_review",
+        "decision_reason": "Awaiting author review",
+        "sections": [
+          "Introduction"
+        ],
+        "notes": [],
+        "eligible": false
+      },
+      "refdd30050b3d0b": {
+        "ids": [
+          "doi:10.1088/0004-637x/796/2/132"
+        ],
+        "title": "SOAP 2.0",
+        "key": "refdd30050b3d0b",
+        "sources": [
+          {
+            "origin": "search",
+            "query": "stellar activity radial velocities spots plages",
+            "backend": "fixture",
+            "cutoff": "2024-01",
+            "section": "Related Work: Intrinsic variability",
+            "question": "Can surface activity mimic the remaining shift?",
+            "rank": 1,
+            "identifiers": [
+              "doi:10.1088/0004-637x/796/2/132"
+            ],
+            "reason": "fixture result 1 for stellar activity radial velocities spots plages"
+          }
+        ],
+        "issues": [],
+        "policy": "pending_review",
+        "decision_reason": "Awaiting author review",
+        "sections": [
+          "Related Work: Intrinsic variability"
+        ],
+        "notes": [],
+        "eligible": false
+      },
+      "ref29c4dc0d33af": {
+        "ids": [
+          "doi:10.1111/j.1365-2966.2011.19960.x"
+        ],
+        "title": "Photometric velocity predictions",
+        "key": "ref29c4dc0d33af",
+        "sources": [
+          {
+            "origin": "search",
+            "query": "stellar activity radial velocities spots plages",
+            "backend": "fixture",
+            "cutoff": "2024-01",
+            "section": "Related Work: Intrinsic variability",
+            "question": "Can surface activity mimic the remaining shift?",
+            "rank": 3,
+            "identifiers": [
+              "doi:10.1111/j.1365-2966.2011.19960.x"
+            ],
+            "reason": "fixture result 3 for stellar activity radial velocities spots plages"
+          }
+        ],
+        "issues": [],
+        "policy": "excluded",
+        "decision_reason": "Explicit author decision",
+        "sections": [
+          "Related Work: Intrinsic variability"
+        ],
+        "notes": [
+          "No photometry for this target."
+        ],
+        "eligible": false
+      },
+      "ref05aa0f946290": {
+        "ids": [
+          "doi:10.0000/late"
+        ],
+        "title": "New stellar activity diagnostic",
+        "key": "ref05aa0f946290",
+        "sources": [
+          {
+            "origin": "search",
+            "query": "stellar activity radial velocities spots plages",
+            "backend": "fixture",
+            "cutoff": "2024-01",
+            "section": "Related Work: Intrinsic variability",
+            "question": "Can surface activity mimic the remaining shift?",
+            "rank": 4,
+            "identifiers": [
+              "doi:10.0000/late"
+            ],
+            "reason": "fixture result 4 for stellar activity radial velocities spots plages"
+          }
+        ],
+        "issues": [
+          "cutoff conflict"
+        ],
+        "policy": "pending_review",
+        "decision_reason": "Awaiting author review",
+        "sections": [
+          "Related Work: Intrinsic variability"
+        ],
+        "notes": [],
+        "eligible": false
+      }
+    }
+  },
+  "citation_map": {
+    "Etalon": {
+      "citation_key": "Etalon",
+      "title": "New wavelength calibration for echelle spectrographs using Fabry-Pérot etalons",
+      "policy": "must_cite"
+    }
+  },
+  "bibliography": [
+    {
+      "key": "Etalon",
+      "doi": "10.1051/0004-6361/201833852"
+    }
+  ]
+}

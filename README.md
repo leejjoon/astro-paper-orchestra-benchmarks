@@ -51,6 +51,8 @@ as available.
 
 ## Experiments and development
 
+- [Literature discovery pilot](results/literature-2026-12.md) compares search strategies
+  and checks which papers reach the writer after author review.
 - [Historical outline results](results/README.md) summarize 870 distinct attempts
   across multiple experiments. The public CSV contains aggregate counts.
 - [Extension guide](CONTRIBUTING.md) describes the suite interface, versioning,

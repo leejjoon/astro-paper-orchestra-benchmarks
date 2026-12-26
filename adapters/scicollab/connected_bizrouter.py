@@ -2,6 +2,7 @@
 
 import json
 import os
+import secrets
 from pathlib import Path
 
 import httpx
@@ -92,7 +93,7 @@ async def test_mock_bizrouter(
     # Exercise the backend's actual opt-in policy against a synthetic catalog.
     provider = HybridBizRouter(
         config,
-        "dummy-test-key",
+        secrets.token_hex(16),  # Per-test placeholder for the mock transport.
         BizRouterPolicy(additional_capabilities=caps, allow=[cfg.model]),
         transport=httpx.MockTransport(respond),
     )

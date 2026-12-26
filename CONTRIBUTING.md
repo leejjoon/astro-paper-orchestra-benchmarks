@@ -48,3 +48,18 @@ Run `python3 -B -m unittest discover -s tests -b` in a clean checkout.
 Use only redistributable synthetic examples. Review the staged diff for
 credentials, private filenames, model aliases, run IDs, prompt traces and
 unpublished data. Publish only reviewed aggregate results under `results/`.
+
+### Credential checks
+
+Keep provider credentials outside the checkout. Before committing, inspect
+the staged filenames and check the staged changes with Gitleaks 8.30.1.
+
+```bash
+git diff --cached --name-only
+gitleaks git --staged --redact=100 .
+```
+
+The credential workflow verifies the scanner download and runs a redacted
+history scan on pushes and pull requests. That check happens after upload.
+If a real credential reaches a remote, revoke or rotate it immediately.
+Keep the value out of issue reports, logs and test fixtures.

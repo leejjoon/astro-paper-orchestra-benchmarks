@@ -20,3 +20,4 @@ jobs:
       - run: python3 -B -m benchmarks score literature.discovery assisted tests/fixtures/literature.json
       - run: python3 -B -m benchmarks score related-work.attribution velocity tests/fixtures/attribution.json
       - run: python3 -B -m benchmarks score related-work.synthesis aperture-a tests/fixtures/synthesis.json
+      - run: python3 -B -m benchmarks score verification.sources velocity-on-method tests/fixtures/verification.json

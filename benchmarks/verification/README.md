@@ -54,3 +54,31 @@ private synthetic openings. Use only synthetic, redistributable inputs.
 The preview verifies availability and reports a call ceiling. Each full
 read is limited to 8,192 output tokens or the configured maximum if lower.
 Keep live prompts, responses, model identities and per-draft files private.
+
+## Score offline
+
+```bash
+python3 -B -m benchmarks score verification.sources velocity-on-method tests/fixtures/verification.json
+python3 -B -m adapters.score_verification --app ../paper-orchestra --run runs/verification
+```
+
+The first command scores one saved artifact. Supply the exported input
+fingerprint, a list of numerical findings (line and number) and a verdict
+for every citation key on every cited line. See the [minimal example](../../tests/fixtures/verification.json).
+A strict pass requires complete decisions, the correct decision and no
+alerts on unrelated lines. A persistent warning can fail this check.
+
+The second command uses the original clean application checkout and the
+original trial set. Include the same optional `--synthesis` directory as
+during collection. It rebuilds each corpus and cache from scratch, checks
+each requested prompt and schema against the private records, then checks
+every output against the original report. No inference service is needed.
+It writes `scores.json` in the run directory.
+
+Use the paired counts to ask what actually changed. Compare each flawed
+draft with the unchanged study control, matching a numerical finding by
+line and number and a citation alert by line and paper. For example, a
+warning for the same literature value on both drafts earns no detection
+credit. A raw hit counts a warning on the target even if it was already
+present. Keep the extra two numerical controls outside the paired counts.
+See the [first run](../../results/verification-2026-12.md) for interpretation.

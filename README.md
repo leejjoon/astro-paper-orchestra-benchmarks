@@ -6,7 +6,8 @@ one stage at a time and, eventually, as a complete manuscript.
 
 **Available today** · Four inventory cases and thirteen outline trials, including
 one repeat, four literature discovery cases, 25 attribution trials and four
-literature synthesis cases. The common commands export
+literature synthesis cases. The verification suite reuses the 25 attribution
+proposals and adds two new-value controls. The common commands export
 controlled inputs and score saved JSON from any producer.
 Python 3.11 or newer is sufficient. No API keys, application
 checkout, model calls or third-party packages are needed for offline scoring.
@@ -24,6 +25,7 @@ python3 -m benchmarks score materials.inventory velocity tests/fixtures/material
 python3 -m benchmarks score literature.discovery assisted tests/fixtures/literature.json
 python3 -m benchmarks score related-work.attribution velocity tests/fixtures/attribution.json
 python3 -m benchmarks score related-work.synthesis aperture-a tests/fixtures/synthesis.json
+python3 -m benchmarks score verification.sources velocity-on-method tests/fixtures/verification.json
 python3 -m unittest discover -s tests -b
 ```
 
@@ -49,11 +51,13 @@ as available.
 | [Figures](https://github.com/leejjoon/astro-paper-orchestra/issues/7) | Numerical data, panel references, plot provenance and replacements | Planned |
 | [Writing](https://github.com/leejjoon/astro-paper-orchestra/issues/8) | Faithful manuscript sections, qualifiers and template integration | Planned |
 | [Refinement](https://github.com/leejjoon/astro-paper-orchestra/issues/9) | Selective edits, preservation of approved text and rollback | Planned |
-| [Verification](https://github.com/leejjoon/astro-paper-orchestra/issues/10) | Detection of planted numerical and citation errors and false alarms | Planned |
+| [Verification](https://github.com/leejjoon/astro-paper-orchestra/issues/10) | Detection of planted numerical and citation errors and false alarms | [Sources v1](benchmarks/verification/README.md) |
 | [Complete manuscript](https://github.com/leejjoon/astro-paper-orchestra/issues/11) | Correct a source, review dependent changes and rebuild the paper | [Pilot plan](docs/manuscript-plan.md) |
 
 ## Experiments and development
 
+- [Manuscript verification](results/verification-2026-12.md) tests which
+  numerical and citation errors the existing checks catch after opening review.
 - [Literature synthesis pilot](results/synthesis-2026-12.md) tests whether
   writers update their argument when the researcher replaces a citation.
 - [Model-assisted attribution](results/attribution-models-2026-12.md) compares three

@@ -3,7 +3,8 @@ import json
 import unittest
 from pathlib import Path
 
-from adapters.scicollab.attribution import messages
+from adapters.scicollab.attribution import SCHEMAS, messages
+from adapters.score_synthesis import packet, paired
 from benchmarks.__main__ import fingerprint
 from benchmarks.catalog import registered
 from benchmarks.related_work.library import eligible
@@ -115,3 +116,40 @@ class SynthesisTests(unittest.TestCase):
                 self.suite.evaluate("aperture-a", bad)
         with self.assertRaises(ValueError):
             self.suite.inputs("invalid")
+
+    def test_blind_review_and_replay(self):
+        _, sources = eligible(self.files)
+        job = ("writer", "aperture-a", fingerprint(self.files), [], sources)
+        item = {
+            "role": "writer",
+            "case": "aperture-a",
+            "inputs_sha256": job[2],
+            "seconds": 1,
+            "status": "COMPLETED",
+            "reply": {"model": "example", "json": self.good},
+            "request": {"runId": "m1", "messages": [], "responseSchema": SCHEMAS["writer"]},
+        }
+        result, blind = packet(job, item, "m1", "example")
+        self.assertEqual(set(blind), {"draft", "passages", "brief"})
+        self.assertNotIn("ref-maple", blind["passages"])
+        self.assertNotIn("aperture-a", str(blind))
+        edited = copy.deepcopy(item)
+        edited["reply"]["json"]["related_work"][0]["text"] = "A different claim."
+        other, _ = packet(job, edited, "m1", "example")
+        self.assertNotEqual(other["review_id"], result["review_id"])
+        for key, value in [("inputs_sha256", "other"), ("case", "velocity-a")]:
+            with self.assertRaises(ValueError):
+                packet(job, {**item, key: value}, "m1", "example")
+        stopped, blind = packet(job, {**item, "status": "LENGTH"}, "m1", "example")
+        self.assertIsNone(blind)
+        self.assertNotIn("review_id", stopped)
+
+    def test_pair_requires_both_readings(self):
+        cases = {name: {"review": {"comparison": True}} for name in self.suite.cases()}
+        self.assertEqual(paired(cases)["correct_pairs"], 2)
+        cases["aperture-b"] = {"status": "LENGTH"}
+        cases["velocity-a"]["review"]["comparison"] = False
+        summary = paired(cases)
+        self.assertEqual(summary["correct_pairs"], 0)
+        self.assertEqual(summary["complete_pairs"], 1)
+        self.assertEqual(summary["incomplete_pairs"], 1)

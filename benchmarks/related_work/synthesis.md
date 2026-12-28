@@ -83,3 +83,26 @@ trial=(python -B -m adapters.scicollab.attribution --suite synthesis
 "${trial[@]}"
 "${trial[@]}" --execute
 ```
+
+## Review the saved openings offline
+
+Use the same Paper Orchestra checkout for review. The adapter regenerates
+each request, verifies its input hash, prompt, schema and model, and prepares
+`blinded.json` in the run directory. Each entry contains a draft, the brief
+and eligible sources. The reviewer sees neither model names nor automated
+scores. Identical texts with identical sources share a reading. A change to
+either invalidates the old review ID.
+
+```bash
+review=(python -B -m adapters.score_synthesis --app ../paper-orchestra --run runs/synthesis)
+"${review[@]}" --prepare
+cp -n runs/synthesis/ratings-template.json runs/synthesis/ratings.json
+# Read blinded.json and fill in the four booleans and note for each opening.
+"${review[@]}" --ratings runs/synthesis/ratings.json
+```
+
+The private `scores.json` records the checks, review notes, usage, paired
+outcomes and Paper Orchestra's render report. A render pass measures the
+application's willingness to deliver the opening. The synthesis brief adds
+further requirements. Length stops and malformed outputs receive no scientific
+grade. Only publish reviewed aggregate results.

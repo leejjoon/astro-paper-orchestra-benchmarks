@@ -36,6 +36,7 @@ def registered() -> dict[str, Suite]:
     from .materials.suite import MaterialsSuite
     from .outline.suite import OutlineSuite
     from .related_work.suite import AttributionSuite
+    from .related_work.synthesis import SynthesisSuite
 
     return {
         "materials.inventory": MaterialsSuite(),
@@ -43,4 +44,5 @@ def registered() -> dict[str, Suite]:
         "outline.extended": OutlineSuite(extended=True),
         "literature.discovery": LiteratureSuite(),
         "related-work.attribution": AttributionSuite(),
+        "related-work.synthesis": SynthesisSuite(),
     }

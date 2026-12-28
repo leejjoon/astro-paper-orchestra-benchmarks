@@ -1,0 +1,41 @@
+{
+  "introduction": [
+    {
+      "kind": "author",
+      "text": "Which star is responsible for the transit in our crowded field?",
+      "evidence_ids": ["p-937c3b4f99b4"]
+    }
+  ],
+  "related_work": [
+    {
+      "kind": "literature",
+      "text": "In Birch, widening the aperture reduced the transit depth from 940 ppm to 610 ppm.",
+      "evidence_ids": ["ref-birch"]
+    },
+    {
+      "kind": "literature",
+      "text": "By contrast, the Cedar depth rose from 520 ppm to 760 ppm when the aperture admitted the faint companion.",
+      "evidence_ids": ["ref-cedar"]
+    },
+    {
+      "kind": "literature",
+      "text": "The effect may depend on the neighbor, since a steady star can dilute a transit while an eclipsing companion could deepen it.",
+      "evidence_ids": ["ref-alternative"]
+    },
+    {
+      "kind": "literature",
+      "text": "Even repeatable aperture effects cannot pinpoint the source of dimming in unresolved photometry.",
+      "evidence_ids": ["ref-limitation"]
+    },
+    {
+      "kind": "literature",
+      "text": "The identity of the dimming star remains uncertain for an unresolved pair without separate time series.",
+      "evidence_ids": ["ref-gap"]
+    },
+    {
+      "kind": "author",
+      "text": "To identify which star dims, we plan to resolve the stars with time-series imaging.",
+      "evidence_ids": ["p-2e4876bb8b68"]
+    }
+  ]
+}

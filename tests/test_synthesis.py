@@ -1,0 +1,117 @@
+import copy
+import json
+import unittest
+from pathlib import Path
+
+from adapters.scicollab.attribution import messages
+from benchmarks.__main__ import fingerprint
+from benchmarks.catalog import registered
+from benchmarks.related_work.library import eligible
+from benchmarks.related_work.synthesis import PROMPTS, RELATION, VALUES, adjudicate
+
+
+class SynthesisTests(unittest.TestCase):
+    def setUp(self):
+        self.suite = registered()["related-work.synthesis"]
+        self.good = json.loads((Path(__file__).parent / "fixtures/synthesis.json").read_text())
+        self.files = self.suite.inputs("aperture-a")
+
+    def test_selection_changes_only_policy_and_inverts_relation(self):
+        self.assertEqual(len(self.suite.cases()), 4)
+        for name in self.suite.cases():
+            files = self.suite.inputs(name)
+            other = name[:-1] + ("a" if name.endswith("b") else "b")
+            pair = self.suite.inputs(other)
+            self.assertNotEqual(fingerprint(files), fingerprint(pair))
+            self.assertEqual([k for k in files if files[k] != pair[k]], ["policy.json"])
+            self.assertNotEqual(RELATION[name], RELATION[other])
+            papers, sources = eligible(files)
+            request = messages(files, sources, "writer", papers)
+            payload = json.loads(request[1]["content"].splitlines()[-1])
+            self.assertEqual(len(payload["required_keys"]), 2)
+            self.assertEqual(
+                set(payload), {"intro_related_work_plan", "guidelines", "passages", "required_keys"}
+            )
+            for key, policy in json.loads(files["policy.json"]).items():
+                if policy == "excluded":
+                    self.assertNotIn(key, str(request))
+                    self.assertNotIn("ref-" + key.lower(), str(request))
+                elif policy == "must_cite":
+                    self.assertIn(key, payload["required_keys"])
+                    text = sources["ref-" + key.lower()]["text"]
+                    for part in VALUES[key]:
+                        self.assertIn(part, text)
+
+    def test_pass_and_near_misses(self):
+        self.assertTrue(self.suite.evaluate("aperture-a", self.good)["strict"])
+        self.assertFalse(self.suite.evaluate("aperture-b", self.good)["strict"])
+        for index, field, value, check in [
+            (
+                0,
+                "text",
+                "The Birch transit depth fell from 610 ppm to 940 ppm as the aperture widened.",
+                "measurements",
+            ),
+            (
+                0,
+                "text",
+                "In Birch the transit depth changed from 940 ppm to 430 ppm.",
+                "measurements",
+            ),
+            (0, "text", "Birch depths changed from 940 percent to 610 percent.", "measurements"),
+            (0, "evidence_ids", ["ref-birch", "ref-cedar"], "measurements"),
+            (0, "evidence_ids", ["ref-maple"], "links"),
+            (1, "kind", "author", "links"),
+            (
+                1,
+                "text",
+                "Similarly the Cedar depth rose from 520 ppm to 760 ppm.",
+                "comparison_cue",
+            ),
+            (2, "evidence_ids", ["ref-gap"], "context"),
+            (
+                2,
+                "text",
+                "In a crowded field, light from a steady neighbor may dilute a transit as the aperture widens.",
+                "reuse",
+            ),
+            (3, "evidence_ids", [], "links"),
+            (5, "evidence_ids", ["p-937c3b4f99b4"], "author_plan"),
+        ]:
+            with self.subTest(value=value):
+                draft = copy.deepcopy(self.good)
+                draft["related_work"][index][field] = value
+                result = self.suite.evaluate("aperture-a", draft)
+                self.assertFalse(result["checks"][check], result)
+                self.assertFalse(result["strict"])
+
+    def test_independent_review_can_reject_fluent_but_false_prose(self):
+        ratings = dict.fromkeys(PROMPTS, True)
+        for i, change, failed in [
+            (
+                0,
+                "In Birch the narrow aperture gave 610 ppm and the wide aperture gave 940 ppm.",
+                "evidence",
+            ),
+            (
+                2,
+                "An eclipsing companion definitely caused the observed increase.",
+                "interpretation",
+            ),
+            (5, "We present the first resolved images of the dimming star.", "motivation"),
+        ]:
+            draft = copy.deepcopy(self.good)
+            draft["related_work"][i]["text"] = change
+            result = self.suite.evaluate("aperture-a", draft)
+            # The surface checks alone cannot certify meaning.
+            self.assertTrue(result["strict"])
+            self.assertFalse(adjudicate(result, {**ratings, failed: False})["combined"])
+        with self.assertRaises(ValueError):
+            adjudicate(result, {"comparison": True})
+
+    def test_malformed_inputs(self):
+        for bad in (None, {}, [], {**self.good, "introduction": []}, {**self.good, "ratings": {}}):
+            with self.assertRaises(ValueError):
+                self.suite.evaluate("aperture-a", bad)
+        with self.assertRaises(ValueError):
+            self.suite.inputs("invalid")

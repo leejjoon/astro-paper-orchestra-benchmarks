@@ -174,7 +174,11 @@ def score_model(directory, model, jobs, rules):
 
 def score(app, directory, control):
     manifest = read(directory / "manifest.json")
-    if manifest["version"] != AttributionSuite.version or manifest["application"] != revision(app):
+    if (
+        manifest.get("suite", "attribution") != "attribution"
+        or manifest["version"] != AttributionSuite.version
+        or manifest["application"] != revision(app)
+    ):
         raise ValueError("Use the same suite and application revision as collection")
     rules = baseline(control, manifest["application"])
     jobs = list(tasks(app))

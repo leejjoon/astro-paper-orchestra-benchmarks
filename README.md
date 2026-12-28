@@ -51,6 +51,8 @@ as available.
 
 ## Experiments and development
 
+- [ADS and Semantic Scholar pilot](results/catalogs-2026-12.md) compares discovery
+  and filling missing abstracts from matching DOIs.
 - [Literature discovery pilot](results/literature-2026-12.md) compares search strategies
   and checks which papers reach the writer after author review.
 - [Historical outline results](results/README.md) summarize 870 distinct attempts

@@ -28,7 +28,8 @@ PROMPTS = {
     "motivation": "Does it connect a specific unresolved issue to the proposed test without claiming novelty or results?",
 }
 NUMBER = re.compile(r"(?<!\w)[+−-]?\d+(?:\.\d+)?")
-UNIT = re.compile(r"(?<![a-z])(?:ppm|[kcm]?m/s|percent|%)(?![a-z])", re.I)
+UNIT = re.compile(r"(?<![a-z])(?:ppm|[ck]?m/s|percent|%)(?![\w^⁻])", re.I)
+VELOCITY = re.compile(r"(?<=\d)\s*([ck]?m)(?:\s*/\s*s|(?:\s+|\s*·\s*)s(?:⁻¹|\^?[−-]1))(?![\w^⁻])")
 WORD = re.compile(r"\d+(?:\.\d+)?|[^\W\d_]+")
 CUES = {
     "same": r"similarly|likewise|also|both|same (?:direction|pattern|trend)|consistent with|mirroring|in agreement|parallel",
@@ -55,7 +56,7 @@ def validate(draft):
 
 
 def words(s):
-    return WORD.findall(s.casefold())
+    return WORD.findall(VELOCITY.sub(r" \1/s", s).casefold())
 
 
 def copied(text, excerpts):
@@ -120,7 +121,8 @@ def evaluate_draft(case, files, draft):
         observed.update(ids)
         if row["kind"] == "literature" and copied(text, excerpts):
             diagnostics["reuse"].append(i)
-        numbers = NUMBER.findall(text)
+        measurement = VELOCITY.sub(r" \1/s", text)
+        numbers = NUMBER.findall(measurement)
         keys = {sources[ref]["key"] for ref in ids}
         if numbers:
             key = next(iter(keys))
@@ -128,7 +130,7 @@ def evaluate_draft(case, files, draft):
                 diagnostics["measurements"].append(i)
                 continue
             if (
-                not measurements_match(key, text, numbers)
+                not measurements_match(key, measurement, numbers)
                 or i <= len(draft["introduction"])
                 or key in hit
             ):
@@ -138,6 +140,13 @@ def evaluate_draft(case, files, draft):
     pair = sorted(hit.values())
     consecutive = len(pair) == 2 and pair[1] == pair[0] + 1
     joined = " ".join(sentences[i - 1]["text"] for i in pair)
+    # A writer can state both results first and then compare them. Only
+    # consider an adjacent synthesis sentence that actually cites both.
+    if consecutive and pair[-1] < len(sentences):
+        following = sentences[pair[-1]]
+        linked = {sources[ref]["key"] for ref in following["evidence_ids"] if ref in sources}
+        if following["kind"] == "literature" and required <= linked:
+            joined += " " + following["text"]
     checks = {name: not failures for name, failures in diagnostics.items()}
     checks.update(
         required_papers=required <= {sources[ref]["key"] for ref in observed},
@@ -160,7 +169,7 @@ def evaluate_draft(case, files, draft):
 
 
 class SynthesisSuite:
-    version = 1
+    version = 2
     inputs = staticmethod(inputs)
 
     def cases(self):

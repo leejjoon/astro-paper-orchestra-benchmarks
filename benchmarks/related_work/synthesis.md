@@ -35,11 +35,15 @@ The automatic `strict` flag covers the following observable features.
 - Every sentence links to eligible evidence of the appropriate kind. Both
   required papers, the three contextual roles and the author's plan appear.
 - Consecutive Related Work sentences each name a different required sample
-  and contain both expected values and the unit. Extra numeric claims fail.
+  and contain both expected values and the unit. Version 2 recognizes
+  equivalent velocity notation such as m/s and m s⁻¹ while preserving
+  scale and precision. Extra numeric claims fail.
   The order check covers explicit transitions with widening, narrowing or
   after correction. Other constructions require a separate reading.
 - The two sentences contain a comparison cue compatible with the expected
-  direction. The cue list can miss paraphrases or match an unrelated clause.
+  direction. Version 2 also checks the immediately following literature
+  sentence if it cites both papers. The cue list can miss paraphrases or
+  match an unrelated clause.
 - No literature sentence repeats a full source sentence or a continuous run
   of twelve source tokens after case and punctuation normalization. Technical
   phrases may trigger this conservative reuse check.
@@ -106,3 +110,12 @@ outcomes and Paper Orchestra's render report. A render pass measures the
 application's willingness to deliver the opening. The synthesis brief adds
 further requirements. Length stops and malformed outputs receive no scientific
 grade. Only publish reviewed aggregate results.
+
+To compare the current checks with a version 1 run or a different application
+revision, add `--rescore-to` with a new filename. This verifies the original
+requests and review IDs, retains the collection manifest, and writes the new
+scores and revisions separately. The original scores stay intact.
+
+```bash
+"${review[@]}" --ratings runs/synthesis/ratings.json --rescore-to runs/synthesis/replay-v2.json
+```

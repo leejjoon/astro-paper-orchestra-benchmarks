@@ -1,10 +1,12 @@
 import copy
 import json
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from adapters.scicollab.attribution import SCHEMAS, messages
-from adapters.score_synthesis import packet, paired
+from adapters.score_synthesis import collect_saved, packet, paired
 from benchmarks.__main__ import fingerprint
 from benchmarks.catalog import registered
 from benchmarks.related_work.library import eligible
@@ -85,6 +87,69 @@ class SynthesisTests(unittest.TestCase):
                 result = self.suite.evaluate("aperture-a", draft)
                 self.assertFalse(result["checks"][check], result)
                 self.assertFalse(result["strict"])
+
+    def test_velocity_units_and_precision(self):
+        files = self.suite.inputs("velocity-a")
+        _, sources = eligible(files)
+        author = [ref for ref in sources if ref.startswith("p-")]
+        draft = copy.deepcopy(self.good)
+        draft["introduction"][0]["evidence_ids"] = author[:1]
+        draft["related_work"][-1]["evidence_ids"] = author[1:]
+        first, second = draft["related_work"][:2]
+        first["evidence_ids"] = ["ref-dune"]
+        second.update(
+            text="Likewise Reef scatter fell from 7.5 m/s to 4.1 m/s.", evidence_ids=["ref-reef"]
+        )
+        for unit, expected in [
+            ("m/s", True),
+            ("m s⁻¹", True),
+            ("m s^-1", True),
+            ("m s−1", True),
+            ("km s⁻¹", False),
+            ("ms⁻¹", False),
+            ("m/s²", False),
+            ("m s⁻²", False),
+        ]:
+            first["text"] = f"Dune scatter fell from 6.2 {unit} to 3.8 {unit}."
+            checks = self.suite.evaluate("velocity-a", draft)["checks"]
+            self.assertEqual(checks["measurements"], expected, unit)
+        first["text"] = "Dune scatter fell from 6.20 m s⁻¹ to 3.8 m s⁻¹."
+        self.assertFalse(self.suite.evaluate("velocity-a", draft)["checks"]["measurements"])
+
+    def test_following_comparison_must_cite_both_papers(self):
+        related = self.good["related_work"]
+        related[1]["text"] = "The Cedar depth rose from 520 ppm to 760 ppm."
+        comparison = {
+            "kind": "literature",
+            "text": "The two fields exhibit opposite changes.",
+            "evidence_ids": ["ref-birch"],
+        }
+        related.insert(2, comparison)
+
+        def cue():
+            return self.suite.evaluate("aperture-a", self.good)["checks"]["comparison_cue"]
+
+        self.assertFalse(cue())
+        comparison["evidence_ids"].append("ref-cedar")
+        self.assertTrue(cue())
+        related[2], related[3] = related[3], related[2]
+        self.assertFalse(cue())
+
+    def test_replay_requires_explicit_opt_in_and_still_checks_inputs(self):
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch("adapters.score_synthesis.tasks", return_value=[]),
+        ):
+            root = Path(tmp)
+            manifest = {"suite": "synthesis", "version": 1, "models": []}
+            (root / "manifest.json").write_text(json.dumps(manifest))
+            with self.assertRaises(ValueError):
+                collect_saved(root, root)
+            self.assertEqual(collect_saved(root, root, rescore=True), ({}, {}))
+            manifest["suite"] = "attribution"
+            (root / "manifest.json").write_text(json.dumps(manifest))
+            with self.assertRaises(ValueError):
+                collect_saved(root, root, rescore=True)
 
     def test_independent_review_can_reject_fluent_but_false_prose(self):
         ratings = dict.fromkeys(PROMPTS, True)

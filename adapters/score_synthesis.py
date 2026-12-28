@@ -54,12 +54,15 @@ def packet(job, item, folder, model):
     return result, blind
 
 
-def collect_saved(app, root):
+def collect_saved(app, root, *, rescore=False):
     manifest = read(root / "manifest.json")
-    if (
-        manifest.get("suite") != "synthesis"
-        or manifest["version"] != SynthesisSuite.version
-        or manifest["application"] != revision(app)
+    if manifest.get("suite") != "synthesis" or manifest["version"] not in (
+        1,
+        SynthesisSuite.version,
+    ):
+        raise ValueError("Unsupported synthesis run")
+    if not rescore and (
+        manifest["version"] != SynthesisSuite.version or manifest["application"] != revision(app)
     ):
         raise ValueError("Expected matching synthesis and application revisions")
     jobs = list(tasks(app, "synthesis"))
@@ -139,16 +142,32 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--app", type=Path, required=True)
     parser.add_argument("--run", type=Path, required=True)
+    parser.add_argument(
+        "--rescore-to", type=Path, help="Replay saved ratings with current checks into a new file"
+    )
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--prepare", action="store_true")
     mode.add_argument("--ratings", type=Path)
     args = parser.parse_args()
-    attempts, blinded = collect_saved(args.app, args.run)
+    if args.rescore_to and args.prepare:
+        parser.error("--rescore-to requires --ratings")
+    attempts, blinded = collect_saved(args.app, args.run, rescore=bool(args.rescore_to))
     if args.prepare:
         prepare(args.run, blinded)
         return
     results = score(attempts, blinded, read(args.ratings))
-    (args.run / "scores.json").write_text(encode(results))
+    if args.rescore_to:
+        replay = {
+            "collection": read(args.run / "manifest.json"),
+            "version": SynthesisSuite.version,
+            "application": revision(args.app),
+            "benchmark": revision(Path.cwd()),
+            "results": results,
+        }
+        with args.rescore_to.open("x", encoding="utf-8") as output:
+            output.write(encode(replay))
+    else:
+        (args.run / "scores.json").write_text(encode(results))
     for key, result in results.items():
         print(key, dict(result["summary"]))
 

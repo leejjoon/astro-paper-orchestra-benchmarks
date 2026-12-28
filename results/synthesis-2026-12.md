@@ -87,3 +87,33 @@ There were two invented libraries, four correlated selections and one
 reviewer. A researcher has yet to validate the judgments. The small sample
 cannot establish a general model ranking or predict performance on published
 papers.
+
+## Validation replay · 29 December 2026
+
+Paper Orchestra `c36a8f1` and synthesis rubric v2 at `e443055` replayed the
+same eight drafts and saved reviews offline. The four length stops remained
+ungraded. The checksums of the original scores, blinded drafts and report
+were unchanged.
+
+| Check | Original | Replay |
+| --- | ---: | ---: |
+| Missing numeric value warnings | 6 | 2 |
+| Negation warnings | 14 | 3 |
+| Drafts with both measurement pairs recognized | 5 | 7 |
+| Drafts with comparison cue detected | 2 | 5 |
+| Drafts ready to render | 1 | 4 |
+| Drafts passing the full automatic screen | 1 | 1 |
+| Drafts passing scientific review | 1 | 1 |
+
+All four equivalent velocity warnings cleared. The remaining two numeric
+warnings concern calculated differences absent from the supplied passages.
+The three additional renderable drafts still failed scientific review.
+One left agreement implicit, another overstated the absence of light curves,
+and the third omitted the connection between the observed phase histories
+and the proposed explanation.
+
+The separate [attribution baseline](attribution-2026-12.md) was rerun with
+the updated application on all 25 original inputs. Strict passes rose from
+17 to 19. Two additional drafts were correctly withheld for a ppm-to-percent
+substitution and a reversed limitation. Five unsupported drafts still passed
+and one supported paraphrase was withheld. No previous pass regressed.

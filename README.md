@@ -54,6 +54,8 @@ as available.
 
 ## Experiments and development
 
+- [Literature synthesis pilot](results/synthesis-2026-12.md) tests whether
+  writers update their argument when the researcher replaces a citation.
 - [Model-assisted attribution](results/attribution-models-2026-12.md) compares three
   writers and reviewers, including the effect of applying the rules first.
 - [Literature attribution results](results/attribution-2026-12.md) show which misleading

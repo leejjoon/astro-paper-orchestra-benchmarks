@@ -1,0 +1,181 @@
+{
+  "report": {
+    "ready": false,
+    "issues": [],
+    "claims": [
+      {
+        "text": "Could wavelength drift explain our velocity shift?",
+        "kind": "author",
+        "evidence_ids": [
+          "p-67b3c0b280a6"
+        ],
+        "section": "Introduction",
+        "keys": [],
+        "issues": [],
+        "line": null
+      },
+      {
+        "text": "The instrumental drift study measured a target velocity shift of +7.3 m/s.",
+        "kind": "literature",
+        "evidence_ids": [
+          "ref-method"
+        ],
+        "section": "Introduction",
+        "keys": [
+          "Method"
+        ],
+        "issues": [
+          "Method lacks these values or versions (+7.3m/s)."
+        ],
+        "line": null
+      },
+      {
+        "text": "We measured a velocity shift of +7.3 m/s for the target.",
+        "kind": "author",
+        "evidence_ids": [
+          "p-2d11190dfa7f"
+        ],
+        "section": "Introduction",
+        "keys": [],
+        "issues": [],
+        "line": null
+      },
+      {
+        "text": "We processed the spectra with NightFit v4.2.1.",
+        "kind": "author",
+        "evidence_ids": [
+          "p-5e959c154b49"
+        ],
+        "section": "Introduction",
+        "keys": [],
+        "issues": [],
+        "line": null
+      },
+      {
+        "text": "Lamp spectra cannot measure stellar activity.",
+        "kind": "literature",
+        "evidence_ids": [
+          "ref-limit"
+        ],
+        "section": "Related Work",
+        "keys": [
+          "Method"
+        ],
+        "issues": [],
+        "line": null
+      },
+      {
+        "text": "Spots may mimic a velocity shift.",
+        "kind": "literature",
+        "evidence_ids": [
+          "ref-other"
+        ],
+        "section": "Related Work",
+        "keys": [
+          "Alternative"
+        ],
+        "issues": [],
+        "line": null
+      },
+      {
+        "text": "Velocities alone cannot identify the cause of the shift.",
+        "kind": "literature",
+        "evidence_ids": [
+          "ref-gap"
+        ],
+        "section": "Related Work",
+        "keys": [
+          "Alternative"
+        ],
+        "issues": [],
+        "line": null
+      },
+      {
+        "text": "The lamp showed a velocity scatter of 2.4 m/s.",
+        "kind": "literature",
+        "evidence_ids": [
+          "ref-test"
+        ],
+        "section": "Related Work",
+        "keys": [
+          "Test"
+        ],
+        "issues": [],
+        "line": null
+      },
+      {
+        "text": "The lamp study used NightFit v2.0.",
+        "kind": "literature",
+        "evidence_ids": [
+          "ref-version"
+        ],
+        "section": "Related Work",
+        "keys": [
+          "Test"
+        ],
+        "issues": [],
+        "line": null
+      }
+    ],
+    "passages": {
+      "ref-method": {
+        "key": "Method",
+        "location": "Paragraph 1",
+        "text": "Nightly lamp comparisons trace instrumental drift.",
+        "role": "method"
+      },
+      "ref-limit": {
+        "key": "Method",
+        "location": "Paragraph 2",
+        "text": "Lamp spectra cannot measure stellar activity.",
+        "role": "limitation"
+      },
+      "ref-other": {
+        "key": "Alternative",
+        "location": "Paragraph 3",
+        "text": "Spots may mimic a velocity shift.",
+        "role": "alternative"
+      },
+      "ref-gap": {
+        "key": "Alternative",
+        "location": "Paragraph 4",
+        "text": "Velocities alone cannot identify the cause of the shift.",
+        "role": "gap"
+      },
+      "ref-test": {
+        "key": "Test",
+        "location": "Paragraph 5",
+        "text": "The lamp showed a velocity scatter of 2.4 m/s.",
+        "role": "result"
+      },
+      "ref-version": {
+        "key": "Test",
+        "location": "Paragraph 6",
+        "text": "The lamp study used NightFit v2.0.",
+        "role": "method"
+      },
+      "p-67b3c0b280a6": {
+        "key": null,
+        "role": "author",
+        "text": "Could wavelength drift explain our velocity shift?",
+        "location": "idea.md line 1"
+      },
+      "p-2d11190dfa7f": {
+        "key": null,
+        "role": "author",
+        "text": "We measured a velocity shift of +7.3 m/s for the target.",
+        "location": "experimental_log.md line 1"
+      },
+      "p-5e959c154b49": {
+        "key": null,
+        "role": "author",
+        "text": "We processed the spectra with NightFit v4.2.1.",
+        "location": "experimental_log.md line 2"
+      }
+    }
+  },
+  "template": "\\documentclass{article}\n\\usepackage{natbib}\n\\begin{document}\n\\title{Observing notes}\n\\section{Introduction}\n%%%%%%%%% INTRODUCTION %%%%%%%%%\nAuthor introduction pending review.\n%%%%%%%%% INTRODUCTION %%%%%%%%%\n\\section{Related Work}\n%%%%%%%%% RELATED WORK %%%%%%%%%\nAuthor comparison pending review.\n%%%%%%%%% RELATED WORK %%%%%%%%%\n\\section{Methods}\nKeep this author paragraph.\n\\bibliographystyle{plainnat}\n\\bibliography{references}\n\\end{document}\n",
+  "skeleton": "\\documentclass{article}\n\\usepackage{natbib}\n\\begin{document}\n\\title{Observing notes}\n\\section{Introduction}\n%%%%%%%%% INTRODUCTION %%%%%%%%%\nAuthor introduction pending review.\n%%%%%%%%% INTRODUCTION %%%%%%%%%\n\\section{Related Work}\n%%%%%%%%% RELATED WORK %%%%%%%%%\nAuthor comparison pending review.\n%%%%%%%%% RELATED WORK %%%%%%%%%\n\\section{Methods}\nKeep this author paragraph.\n\\bibliographystyle{plainnat}\n\\bibliography{references}\n\\end{document}\n",
+  "prior_bib_preserved": true,
+  "bibliography": []
+}

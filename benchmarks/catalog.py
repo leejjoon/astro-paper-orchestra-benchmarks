@@ -35,10 +35,12 @@ def registered() -> dict[str, Suite]:
     from .literature.suite import LiteratureSuite
     from .materials.suite import MaterialsSuite
     from .outline.suite import OutlineSuite
+    from .related_work.suite import AttributionSuite
 
     return {
         "materials.inventory": MaterialsSuite(),
         "outline.short": OutlineSuite(),
         "outline.extended": OutlineSuite(extended=True),
         "literature.discovery": LiteratureSuite(),
+        "related-work.attribution": AttributionSuite(),
     }

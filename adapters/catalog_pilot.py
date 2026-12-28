@@ -39,7 +39,8 @@ class Transport:
         root = ENDPOINTS[self.source]
         if not (url == root if self.source == "ads" else url.startswith(root)):
             raise ValueError("Unexpected provider endpoint")
-        response = requests.get(url, allow_redirects=False, **kwargs)
+        kwargs["allow_redirects"] = False
+        response = requests.get(url, **kwargs)
         self.status = response.status_code
         wait = response.headers.get("Retry-After", "")
         self.retry = int(wait) if wait.isdecimal() else 0
@@ -160,7 +161,10 @@ def metrics(pages, result):
     for key, ref in exports.items():
         if ref and "doi:" + ref not in papers[key]["ids"]:
             raise ValueError("Exported DOI changed")
-    if any(r["status"] not in ("ok", "ambiguous", "no_matches") for r in listing["requests"]):
+    if any(
+        r["status"] not in ("ok", "ambiguous", "no_matches", "no_abstract")
+        for r in listing["requests"]
+    ):
         raise ValueError("Incomplete catalog replay")
     raw = [row for page in pages.values() for row in page]
     found = set(DOIS) & {row_doi(row) for row in raw}
@@ -201,7 +205,29 @@ def enrich(pages, search_hits):
     }
 
 
-def replay(app, raw, out, crossref=None):
+def enrichment_inputs(original, pages, strategy):
+    """Expose the same search hits as frozen DOI lookups without prefilling the input."""
+    files = search_inputs(original, {})
+    catalog = json.loads(files["catalog.json"])
+    settings = json.loads(files["scenario.json"])
+    settings["enrich_abstracts"] = strategy
+    catalog["enrichment"] = {}
+    for source in SOURCES if strategy == "ads-first" else (strategy,):
+        by_doi = {
+            "doi:" + row_doi(row): [] for rows in original.values() for row in rows if row_doi(row)
+        }
+        for rows in pages[source].values():
+            for row in rows:
+                key = "doi:" + row_doi(row)
+                if key in by_doi and row not in by_doi[key]:
+                    by_doi[key].append(row)
+        catalog["enrichment"][source] = by_doi
+    files["catalog.json"] = c.encode(catalog)
+    files["scenario.json"] = c.encode(settings)
+    return files
+
+
+def replay(app, raw, out, crossref=None, app_enrichment=False):
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
     report = {
         "application": revision(app),
@@ -236,24 +262,48 @@ def replay(app, raw, out, crossref=None):
         for sources in (("ads",), ("s2",), SOURCES):
             name = label + "-" + "-".join(sources)
             trials[name] = select_pages(pages, sources, queries)
+    strategies = {}
     if crossref:
         files, _ = prepare(crossref, "reformulated")
         original = json.loads(files["catalog.json"])["search"]
         trials["crossref"] = original
-        for source in SOURCES:
-            complete = set(pages[source]) == set(QUERIES)
-            trials["crossref-" + source] = enrich(original, pages[source]) if complete else None
+        for source in (*SOURCES, "ads-first") if app_enrichment else SOURCES:
+            required = SOURCES if source == "ads-first" else (source,)
+            name = "crossref-" + source
+            if any(set(pages[s]) != set(QUERIES) for s in required):
+                trials[name] = None
+            elif app_enrichment:
+                strategies[name] = source
+                trials[name] = original
+            else:
+                trials[name] = enrich(original, pages[source])
     for name, hits in trials.items():
         if hits is None:
             trial = {"status": "incomplete"}
         else:
-            files = search_inputs(hits, {})
+            files = (
+                enrichment_inputs(hits, pages, strategies[name])
+                if name in strategies
+                else search_inputs(hits, {})
+            )
             candidate = run_case(app, out / name, files)
             trial = {
                 "status": "ok",
                 "inputs_sha256": fingerprint(files),
                 **metrics(hits, candidate),
             }
+            if name in strategies:
+                papers = candidate["reading_list"]["papers"].values()
+                trial["abstract_sources"] = {
+                    source: sum(
+                        p.get("abstract_source", {}).get("backend") == source for p in papers
+                    )
+                    for source in SOURCES
+                }
+                if trial["abstracts"] != report["trials"]["crossref"]["abstracts"] + sum(
+                    trial["abstract_sources"].values()
+                ):
+                    raise ValueError("Missing attribution for new abstracts")
         report["trials"][name] = trial
         (out / "report.json").write_text(c.encode(report))
         if hits is None:
@@ -269,10 +319,13 @@ def main():
     parser.add_argument("--raw", type=Path, required=True)
     parser.add_argument("--resume-from", type=Path)
     parser.add_argument("--crossref-raw", type=Path)
+    parser.add_argument("--app-enrichment", action="store_true")
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--collect", choices=SOURCES)
     action.add_argument("--out", type=Path)
     args = parser.parse_args()
+    if args.app_enrichment and not args.crossref_raw:
+        parser.error("--app-enrichment requires --crossref-raw")
     if args.collect:
         if args.crossref_raw:
             parser.error("--crossref-raw is only for offline replay")
@@ -280,7 +333,9 @@ def main():
     else:
         if args.resume_from:
             parser.error("--resume-from requires --collect")
-        return replay(args.app.resolve(), args.raw, args.out.resolve(), args.crossref_raw)
+        return replay(
+            args.app.resolve(), args.raw, args.out.resolve(), args.crossref_raw, args.app_enrichment
+        )
 
 
 if __name__ == "__main__":

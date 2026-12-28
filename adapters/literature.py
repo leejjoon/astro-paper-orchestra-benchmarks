@@ -65,6 +65,8 @@ def run_case(app, root, inputs):
     cli("init", "--materials", str(raw), "--cutoff", settings["cutoff"])
     (work / "outline.json").write_text(inputs["outline.json"])
     flags = ["--mode", settings["mode"]]
+    if settings.get("enrich_abstracts"):
+        flags.extend(["--enrich-abstracts", settings["enrich_abstracts"]])
     for query in settings["queries"]:
         flags.extend(["--query", query])
     cli("research", *flags, "--frozen", str(root / "catalog.json"))

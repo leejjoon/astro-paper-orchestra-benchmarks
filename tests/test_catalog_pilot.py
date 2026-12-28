@@ -1,8 +1,17 @@
 """Provider comparisons must work offline and keep discovery separate from direct lookups."""
 
+import json
 import unittest
 
-from adapters.catalog_pilot import DIRECT, SOURCES, enrich, index, metrics, select_pages
+from adapters.catalog_pilot import (
+    DIRECT,
+    SOURCES,
+    enrich,
+    enrichment_inputs,
+    index,
+    metrics,
+    select_pages,
+)
 from benchmarks.literature import cases as c
 
 
@@ -11,6 +20,20 @@ def lookup(doi, *rows):
 
 
 class CatalogPilotTests(unittest.TestCase):
+    def test_cli_enrichment_leaves_initial_search_untouched(self):
+        initial = {DIRECT[0]: [{"doi": c.TRIFONOV}], DIRECT[1]: [{"doi": c.BOISSE}]}
+        ads = {"doi": c.TRIFONOV, "abstract": "Study"}
+        other = {"doi": c.DUMUSQUE, "abstract": "Other"}
+        pages = {"ads": {"q": [ads, ads, other]}, "s2": {"q": []}}
+        files = enrichment_inputs(initial, pages, "ads-first")
+        catalog = json.loads(files["catalog.json"])
+        self.assertEqual(initial, catalog["search"])
+        self.assertEqual(json.loads(files["scenario.json"])["enrich_abstracts"], "ads-first")
+        self.assertEqual(
+            catalog["enrichment"]["ads"], {"doi:" + c.TRIFONOV: [ads], "doi:" + c.BOISSE: []}
+        )
+        self.assertEqual(catalog["enrichment"]["s2"]["doi:" + c.TRIFONOV], [])
+
     def test_lookups_never_seed_searches(self):
         row = {"externalIds": {"DOI": c.DUMUSQUE.upper()}, "abstract": "Study"}
         pages, outcomes = index({"requests": [lookup(c.DUMUSQUE, row), lookup(c.BOISSE, row)]})

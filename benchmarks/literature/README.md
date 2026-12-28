@@ -129,3 +129,21 @@ Keep its rewritten search results fixed. For each provider, fill blank
 abstracts only when one distinct abstract for the same DOI occurs among its
 four topic searches. Skip conflicting versions and preserve existing abstracts.
 The four direct DOI checks never feed either experiment.
+
+### Exercise the application's abstract lookups offline
+
+With Paper Orchestra revision `72a6ed2` or later, run the following from the
+benchmark checkout with the two saved snapshots described above.
+
+```bash
+python -B -m adapters.catalog_pilot --app ../paper-orchestra --raw runs/providers \
+  --crossref-raw runs/catalog --app-enrichment --out runs/abstract-replay
+```
+
+The CLI receives unmodified Crossref hits and a separate frozen lookup table
+for each provider. Those tables contain only matching DOIs from topical search
+pages. Identical rows collapse and distinct matches remain visible for review.
+An empty page means the DOI was absent from those saved hits. This simulation
+does not measure live DOI coverage. It excludes the four direct target lookups.
+The adapter checks the writer exports and counts new abstracts by recorded
+source for ADS, Semantic Scholar and ADS-first fallback.

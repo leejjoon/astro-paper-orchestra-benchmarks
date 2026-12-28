@@ -72,7 +72,12 @@ def run_case(app, root, inputs):
     def read(name):
         return json.loads((out / name).read_text())
 
-    initial = {k: doi(p) for k, p in read("reading_list.json")["papers"].items()}
+    # Open catalogs also return papers identified only by bibcode, arXiv ID or S2 ID.
+    initial = {
+        k: doi(p)
+        for k, p in read("reading_list.json")["papers"].items()
+        if any(value.startswith("doi:") for value in p["ids"])
+    }
     if "decisions.yaml" in inputs:
         with (work / "raw_materials/citation_policy.yaml").open("a") as f:
             f.write(inputs["decisions.yaml"])

@@ -93,3 +93,39 @@ retrieved works can be relevant. The four targets do not exhaust the literature.
 Catalog seconds sum recorded HTTP times for the strategy, excluding pacing
 and local replay. Shared responses are counted within each strategy. Pending
 counts approximate the review queue. No human editing time is measured.
+
+## ADS and Semantic Scholar comparison
+
+Use the Paper Orchestra environment. Configure `ADS_API_TOKEN` and
+`SEMANTIC_SCHOLAR_API_KEY` in the application checkout or the environment.
+Only the first two commands need credentials and network access. Each one
+calls the application's catalog client for four public topic searches and
+four separate DOI checks. Each request can retry once. A repeated HTTP 429
+stops that collection. The adapter saves completed pages and failed attempts
+in a private directory without recording request headers.
+
+```bash
+python -B -m adapters.catalog_pilot --app ../paper-orchestra --raw runs/providers --collect ads
+python -B -m adapters.catalog_pilot --app ../paper-orchestra --raw runs/providers --collect s2
+python -B -m adapters.catalog_pilot --app ../paper-orchestra --raw runs/providers --out runs/comparison
+```
+
+After an interrupted run, choose a new raw directory and add
+`--resume-from runs/providers` to both collection commands. Completed
+pages are copied and only missing requests are retried. Use that new
+directory for replay. The output directory must also be new.
+
+For each of the original questions, fixed rewrites and their union, compare
+ADS, Semantic Scholar and both catalogs together. Preserve native ranking
+up to ten hits per provider per query. Feed the combined pages in ADS-first
+order to the application's frozen catalog. The application handles identities,
+dates, conflicts and automatic selection. Discovery counts target DOIs before
+the cutoff check. Eligibility counts the targets in the resulting bibliography.
+A missing page leaves the trial incomplete. An empty successful page counts.
+
+To repeat the separate abstract experiment, add `--crossref-raw runs/catalog`
+to offline replay, using the saved Crossref snapshot from the earlier pilot.
+Keep its rewritten search results fixed. For each provider, fill blank
+abstracts only when one distinct abstract for the same DOI occurs among its
+four topic searches. Skip conflicting versions and preserve existing abstracts.
+The four direct DOI checks never feed either experiment.

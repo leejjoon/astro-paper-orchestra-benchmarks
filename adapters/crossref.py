@@ -101,7 +101,11 @@ def prepare(raw, strategy):
                         raise ValueError("Incorrect reference identity")
                     elapsed[record["doi"]] = entry["elapsed"]
                     follow[key].append(record)
-    # Use only public metadata, with no seeded author papers or fixture policies.
+    return search_inputs(queries, follow), elapsed
+
+
+def search_inputs(queries, follow):
+    """Use only public metadata, with no seeded author papers or fixture policies."""
     files = c.inputs("assisted")
     outline = copy.deepcopy(c.OUTLINE)
     plan = outline["intro_related_work_plan"]
@@ -122,7 +126,7 @@ def prepare(raw, strategy):
         ),
         "outline.json": c.encode(outline),
         "catalog.json": c.encode({"search": queries, "citation": follow}),
-    }, elapsed
+    }
 
 
 def summarize(files, candidate):

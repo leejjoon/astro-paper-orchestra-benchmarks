@@ -76,3 +76,31 @@ ten seconds for retries. Subsequent runs spaced Semantic Scholar requests by
 seven seconds and waited twenty seconds for retries. All nine search trials
 and three enrichment trials replayed without network access. Raw records
 and per-request logs remain private.
+
+## Application enrichment recheck
+
+Paper Orchestra `72a6ed2` and benchmark `0278d15` replayed the same saved
+records from clean checkouts. Each run started from the same 20 Crossref
+papers. This time the [application performed the lookups](../benchmarks/literature/README.md#exercise-the-applications-abstract-lookups-offline)
+before automatic selection. The frozen DOI tables used only earlier topic
+search hits. All 12 earlier trial results were reproduced, and a thirteenth
+trial used ADS followed by Semantic Scholar for the remaining gaps.
+
+| Lookup strategy | With abstract | Eligible | Pending | Targets eligible |
+| --- | ---: | ---: | ---: | ---: |
+| No enrichment | 7 | 3 | 17 | 2/4 |
+| ADS | 10 | 6 | 14 | 4/4 |
+| Semantic Scholar | 10 | 5 | 15 | 2/4 |
+| ADS then Semantic Scholar | 12 | 7 | 13 | 4/4 |
+
+ADS supplied three missing abstracts and Semantic Scholar supplied two
+more after ADS. Eight papers still lacked abstracts in the saved pool.
+The fallback contributed one extra eligible paper beyond ADS alone.
+The four target papers were already eligible with ADS alone.
+
+Each new abstract had a matching DOI and a recorded provider. No paper
+identities, titles, dates, authors or original discovery sources changed.
+All four controlled cases passed. Separately, a live ADS lookup for SOAP
+returned an abstract to the writer. A repeat in the same workspace reused
+the saved abstract with zero requests. Live Semantic Scholar fallback
+availability remains subject to rate limits.

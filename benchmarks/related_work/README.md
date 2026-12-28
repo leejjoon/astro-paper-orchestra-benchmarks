@@ -84,3 +84,61 @@ bibliography. These output checks follow the observed decision so that an
 incorrect scientific judgment can be distinguished from a damaged output.
 A strict pass requires all nine checks. Scores apply to this fixed review
 task and do not estimate the quality of free-form model writing.
+
+## Compare writers and reviewers
+
+The optional [collector](../../adapters/scicollab/attribution.py) sends
+synthetic data to explicitly selected internal models. It uses the SciCollab
+provider client directly in a standalone experiment, outside the application
+worker. Use a private development registry authorized for benchmark traffic.
+The collector checks discovery, structured output support, internal status
+and zero input and output prices. It leaves the resident service unchanged.
+
+Use a Python environment with the SciCollab dependencies and Pydantic 2.
+Set `SCICOLLAB_ROOT` to a compatible host checkout, `SCICOLLAB_PROVIDER_DIR`
+to the private registry and `MODEL_A` and `MODEL_B` to served model IDs.
+Run the [offline baseline](#run-the-application-offline) first with the
+same clean Paper Orchestra revision. From the benchmark checkout, preview
+the call count before starting a fresh experiment.
+
+```bash
+trial=(python -B -m adapters.scicollab.attribution
+       --app ../paper-orchestra --backend "${SCICOLLAB_ROOT:?}"
+       --registry "${SCICOLLAB_PROVIDER_DIR:?}"
+       --model "${MODEL_A:?}" --model "${MODEL_B:?}" --out runs/attribution-models)
+"${trial[@]}"
+"${trial[@]}" --execute
+python -B -m adapters.score_attribution --app ../paper-orchestra \
+    --run runs/attribution-models --baseline runs/attribution
+```
+
+Each selected model receives 27 independent requests. The collector allows
+one active request per model, with the configured reasoning effort and a
+4,096-token ceiling or the registered output limit if lower.
+The two writer requests use Paper Orchestra's passage writer prompt, plan,
+guidelines, eligible excerpts and required key. The adapter adds a structured
+JSON schema. Writers never see the fixed proposals. Each reviewer sees one
+complete numbered proposal and its evidence, without the study label,
+expected decision, other drafts or earlier verdicts.
+
+The [offline scorer](../../adapters/score_attribution.py) reads saved replies
+without provider access. It checks the original requests against regenerated
+messages, schemas and input fingerprints. It also grades every baseline
+candidate again. The private `scores.json` records three review policies.
+
+- **Rules** use the existing application's decision.
+- **Model** uses the returned decision. A withhold needs at least one issue
+  and an accept requires none. Exact localization requires only the affected
+  row, or row zero with the missing passage ID for an omission.
+- **Hybrid** stops on a rule rejection and uses the independent model
+  decision for each draft that passes the rules. A false alarm from the rules
+  therefore persists. A missing or unusable reply leaves a required model
+  decision unresolved. It cannot earn credit for detecting a fault.
+
+The writer comparison passes each completed opening through the application's
+render function. Inspect the resulting row issues, omitted passage IDs and
+sentences identical to a linked excerpt after whitespace normalization.
+A may-cite excerpt can be omitted. Read each row for scientific support and
+check that the author's measurement and software remain separate from those
+in prior work. For reviewer results, inspect the reasons separately from
+row localization. Keep all prompts, replies and individual judgments private.

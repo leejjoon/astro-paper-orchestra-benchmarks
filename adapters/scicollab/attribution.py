@@ -3,13 +3,14 @@
 import argparse
 import asyncio
 import json
+import logging
 import sys
 import time
 from pathlib import Path
 
 from adapters.literature import revision
 from benchmarks.__main__ import fingerprint
-from benchmarks.related_work.cases import STUDIES, encode
+from benchmarks.related_work.cases import KEYS, STUDIES, encode
 from benchmarks.related_work.suite import AttributionSuite, rows
 
 REVIEW = """Review this proposed astronomy manuscript opening against its supplied evidence.
@@ -36,6 +37,7 @@ def record(**fields):
 
 
 TEXT = {"type": "string"}
+PAPERS = {k: {"policy": "must_cite" if k == "Method" else "may_cite"} for k in KEYS[:3]}
 SENTENCES = {
     "type": "array",
     "items": record(
@@ -61,7 +63,7 @@ def messages(files, sources, writer_prompt=None):
         "intro_related_work_plan": json.loads(files["outline.json"])["intro_related_work_plan"],
         "guidelines": files["guidelines.md"],
         "passages": sources,
-        "required_keys": ["Method"],
+        "required_keys": [k for k, p in PAPERS.items() if p["policy"] == "must_cite"],
     }
     if writer_prompt is None:
         payload["claims"] = [
@@ -89,14 +91,14 @@ def tasks(app):
                 del files["claims.json"]
             sources = evidence(
                 json.loads(files["literature_passages.json"]),
-                {"Method", "Alternative", "Test"},
+                PAPERS,
                 files["idea.md"],
                 files["experimental_log.md"],
                 "idea.md",
                 "experimental_log.md",
             )
             prompt = messages(files, sources, passage_writer_prompt if role == "writer" else None)
-            yield role, name, fingerprint(files), prompt
+            yield role, name, fingerprint(files), prompt, sources
 
 
 def select(providers, models):
@@ -119,7 +121,7 @@ async def collect(path, provider, cfg, jobs):
     from scicollab.model_gateway import GenerateRequest
 
     path.mkdir(mode=0o700)
-    for role, name, digest, prompt in jobs:
+    for role, name, digest, prompt, _ in jobs:
         body = GenerateRequest(
             callId=role,
             runId=path.name,
@@ -154,6 +156,7 @@ async def run(args):
     from scicollab.model_providers import load_providers
 
     jobs = list(tasks(args.app))
+    logging.getLogger("httpx").setLevel(logging.WARNING)
     selected = list(select(load_providers(args.registry), args.model))
     for provider in {p for p, _ in selected}:
         served = await provider.discover()

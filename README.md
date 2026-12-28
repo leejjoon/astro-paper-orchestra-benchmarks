@@ -52,6 +52,8 @@ as available.
 
 ## Experiments and development
 
+- [Model-assisted attribution](results/attribution-models-2026-12.md) compares three
+  writers and reviewers, including the effect of applying the rules first.
 - [Literature attribution results](results/attribution-2026-12.md) show which misleading
   claims survived review in two synthetic astronomy studies.
 - [ADS and Semantic Scholar pilot](results/catalogs-2026-12.md) compares discovery

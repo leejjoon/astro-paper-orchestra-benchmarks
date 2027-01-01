@@ -50,6 +50,9 @@ as available.
 
 ## Experiments and development
 
+- [Velocity pilot results](results/manuscript-velocity.md) cover a correction,
+  recovery of the approved draft and a separate rebuild.
+
 - [Historical outline results](results/README.md) summarize 870 distinct attempts
   across multiple experiments. The public CSV contains aggregate counts.
 - [Extension guide](CONTRIBUTING.md) describes the suite interface, versioning,

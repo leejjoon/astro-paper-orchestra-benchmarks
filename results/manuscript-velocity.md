@@ -1,7 +1,12 @@
 # Two-night velocity pilot · 1 January 2027
 
-One controlled case completed and passed **29 of 29** checks. A clean
-second build reproduced the extracted paper text and evidence trace.
+The original v1 run passed **29 of 29** checks. A fresh v2 run at
+`8aea935` against application `3950198` also passed **29 of 29**, including
+the stricter decision and rendered attribution checks. Both runs used
+the same scientific case. The measurements and timing below describe
+the original v1 run.
+
+A clean second build reproduced the extracted paper text and evidence trace.
 The scripted repair preserved the approved wording and rejected spacing
 edit in this example. An independent human reading remains open.
 

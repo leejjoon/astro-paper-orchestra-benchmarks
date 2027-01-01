@@ -78,7 +78,24 @@ class CorrectionTests(unittest.TestCase):
     def test_single_faults(self):
         old = self.data["approved"]
         tex = self.data["revised"]["tex"]
+        pdf = self.data["rebuilt"]["text"]
         for check, path, wrong in [
+            ("decisions", "revised.decisions.rejected", ["line-42"]),
+            ("decisions", "approved.decisions.deferred", ["tone"]),
+            ("questions", "revised.decisions.resolved", list(old["decisions"]["open_questions"])),
+            ("rendered_science", "rebuilt.text", pdf.replace("For Target,", "For Comparison,", 1)),
+            (
+                "rendered_science",
+                "rebuilt.text",
+                pdf.replace("Sample Target Comparison", "Sample Comparison Target"),
+            ),
+            (
+                "rendered_science",
+                "rebuilt.text",
+                pdf.replace("+7.40", "PLACEHOLDER", 1)
+                .replace("+7.50", "+7.40", 1)
+                .replace("PLACEHOLDER", "+7.50"),
+            ),
             ("approved.panels", "approved.panels.b.points.0.value", "+0.20"),
             ("revised.links", "revised.measurements.2.sample", "Target"),
             ("revised.prose", "revised.tex", tex.replace("+7.40", "+7.30", 1)),
@@ -96,6 +113,11 @@ class CorrectionTests(unittest.TestCase):
             ("revised.citation_gaps_visible", "revised.incomplete", 0),
             ("revised.decision_binding", "revised.decisions.output_sha256", "invalid"),
             ("revised.author_text", "revised.tex", tex.replace("We take positive", "Positive")),
+            (
+                "revised.author_text",
+                "revised.tex",
+                tex.replace("Time standard: UTC.", "Time standard:~UTC."),
+            ),
             ("stale_review_blocked", "stale.blocked", False),
             ("stale_passages", "stale.warnings", self.data["stale"]["warnings"][:-1]),
             ("stale_outline", "stale.outline", []),
@@ -124,6 +146,27 @@ class CorrectionTests(unittest.TestCase):
                 result = self.suite.evaluate("correction", data)
                 self.assertFalse(result["strict"])
                 self.assertIn(check, result["failed"])
+
+    def test_packet_rejects_links_before_hashing(self):
+        with (
+            tempfile.TemporaryDirectory() as temp,
+            patch("adapters.manuscript.inventory") as inspect,
+        ):
+            packet = Path(temp) / "packet"
+            packet.mkdir()
+            (packet / "source.tex").symlink_to(Path(temp) / "outside")
+            with self.assertRaisesRegex(ValueError, "self-contained"):
+                rebuild(packet, Path(temp) / "reader")
+            inspect.assert_not_called()
+
+    def test_packet_rejects_nested_build_outputs(self):
+        with tempfile.TemporaryDirectory() as temp:
+            packet = Path(temp) / "packet"
+            (packet / "sources").mkdir(parents=True)
+            (packet / "sources/manuscript.pdf").touch()
+            save(packet / "manifest.json", {"schemaVersion": 1, "files": inventory(packet)})
+            with self.assertRaisesRegex(ValueError, "Build products"):
+                rebuild(packet, Path(temp) / "reader")
 
     def test_tampered_packet_never_compiles(self):
         with (

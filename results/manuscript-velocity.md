@@ -2,8 +2,8 @@
 
 One controlled case completed and passed **29 of 29** checks. A clean
 second build reproduced the extracted paper text and evidence trace.
-This establishes that an author can preserve earlier decisions while
-correcting this example. An independent human reading remains open.
+The scripted repair preserved the approved wording and rejected spacing
+edit in this example. An independent human reading remains open.
 
 ## What changed
 
@@ -29,17 +29,20 @@ that stability or rule out stellar variability.
 | Application commands | 24 successful, 1 expected refusal to apply the stale review, 0 unexpected exits |
 | Author decisions | First round accepted one wording edit and rejected one formatting edit. Second round accepted six dependent edits. |
 | Changed lines | Two prose estimates, two table rows and their two evidence IDs. The approved wording and original spacing survived. |
-| Recovery | All 16 files of the first approved round restored byte for byte, including the earlier PDF. |
+| Recovery | The first round remained intact. The benchmark restored all 16 files from its archive byte for byte, including the earlier PDF. |
 | Rebuild | Two citation keys resolved, one two-panel plot, one table, zero unresolved references. |
 | Effort | Scripted choices and relinking. No human time measurement. The 25 application commands took 11.5 seconds combined, excluding plotting, archiving and the separate build. |
-| Model usage | Zero requests and zero inference charges. |
+| Model usage | The commands used scripted inputs and local literature. The runner did not meter requests or charges. |
 
 A second invocation used just the benchmark source archive and the copied
 handoff in a fresh directory on the same machine. The two rebuild reports
 matched exactly. The corrected row in Table 1 leads to `m-3c64d93ba0c3`,
 line 17 of sources/log.md and the two means computed from the exposure
-sheet and correction. The rendered plot showed the revised values,
-the uncertainty bars and zero within the corrected interval.
+sheet and correction. The reader script reused the producer’s reduction
+routine for this one row. The scorer separately compared all estimates
+against a fixed answer key. Visual inspection of the rendered plot showed
+the revised values, the uncertainty bars and zero within the corrected
+interval. The automated figure checks used file hashes and panel data.
 
 ## Scientific errors and review gaps
 
@@ -70,7 +73,7 @@ with suite `manuscript.velocity` v1, case `correction`, seed 47219,
 benchmark commit `9351042` and [application commit 5a3f727](https://github.com/leejjoon/astro-paper-orchestra/commit/5a3f727f09e9e63d7b73578615ee22b51302db53).
 Both working trees were clean. The canonical input SHA-256 was
 `6465e12af93b010374fdea8dd9ab5c3fcff62d8234f5b53d049a889a4fae3d5a`.
-The run used Python 3.11.18, Matplotlib 3.11.2, TeX Live 2026,
+The v1 run used Python 3.11.18, Matplotlib 3.11.2, TeX Live 2026,
 BibTeX 0.99e and Poppler 26.08.0. The outline, local literature, scripted
 findings and repair rules were fixed. A development rehearsal and the
 extra build are excluded from the case count. This single public case

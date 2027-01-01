@@ -1,4 +1,4 @@
-# Two-night velocity correction · v1
+# Two-night velocity correction · v2
 
 [Application issue #11](https://github.com/leejjoon/astro-paper-orchestra/issues/11)
 asks whether an author can correct an observation after approving a draft,
@@ -61,14 +61,24 @@ round is restored in restored/ and compared byte for byte. Generated PDF
 metadata and review IDs may vary. Keep the run directory out of Git.
 
 The [reference artifact](../../tests/fixtures/manuscript.json) shows the
-JSON schema. Supply approved and revised records with the TeX, log,
+JSON schema. It trims the command count, review tokens, working paths and
+PDF header from a development rehearsal. Supply approved and revised records with the TeX, log,
 measurements, plot digest, panels, warnings and decisions. Include stale
 review outcomes, recovery status and the reader's rebuild results. The
 rubric checks the fixed wording, line changes, uncertainties, provenance,
 decision binding and rendered estimates. It trusts recorded observations
 such as recovery and hashes. Inspect the files to audit those claims.
 A strict pass cannot establish citation support, visual quality or the
-validity of other prose styles.
+validity of other prose styles. The correction IDs use the adapter’s
+`line-N` convention. The stale passage check scores locations and values
+only. Reviewers must still evaluate the explanation of each warning.
+
+Rubric v2 keeps artifact schema 1. It rejects contradictory decisions and
+binds estimates to labels in both PDF prose and the table. The rendered
+table check expects the column order extracted by Poppler in this fixed
+example. A different extraction order can require manual inspection.
+The [original report](../../results/manuscript-velocity.md) records the
+v1 result at its original commit.
 
 ## Independent reader
 

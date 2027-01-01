@@ -2,10 +2,11 @@
 
 How well can a researcher trace a manuscript back to the observations, calculations
 and papers behind it? This repository evaluates the [Astro Paper Orchestra workflow](https://github.com/leejjoon/astro-paper-orchestra/issues/2)
-one stage at a time and through a two-night manuscript correction.
+one stage at a time. The [velocity pilot](benchmarks/manuscript/README.md)
+follows one manuscript through a source correction and a fresh build from a source packet.
 
 **Available today** · Four inventory cases and thirteen outline trials, including
-one repeat, and one controlled manuscript pilot. The common commands export synthetic inputs and score saved JSON
+one repeat. The common commands export synthetic inputs and score saved JSON
 from any producer. Python 3.11 or newer is sufficient. No API keys, application
 checkout, model calls or third-party packages are needed for offline scoring.
 
@@ -18,8 +19,8 @@ a fresh directory and evaluate the included example.
 python3 -m benchmarks list
 python3 -m benchmarks export outline.extended band runs/band
 python3 -m benchmarks score outline.extended band tests/fixtures/band.json
-python3 -m benchmarks score materials.inventory velocity tests/fixtures/materials.json
 python3 -m benchmarks score manuscript.velocity correction tests/fixtures/manuscript.json
+python3 -m benchmarks score materials.inventory velocity tests/fixtures/materials.json
 python3 -m unittest discover -s tests -b
 ```
 
@@ -46,15 +47,14 @@ as available.
 | [Writing](https://github.com/leejjoon/astro-paper-orchestra/issues/8) | Faithful manuscript sections, qualifiers and template integration | Planned |
 | [Refinement](https://github.com/leejjoon/astro-paper-orchestra/issues/9) | Selective edits, preservation of approved text and rollback | Planned |
 | [Verification](https://github.com/leejjoon/astro-paper-orchestra/issues/10) | Detection of planted numerical and citation errors and false alarms | Planned |
-| [Complete manuscript](https://github.com/leejjoon/astro-paper-orchestra/issues/11) | Correct a source, review dependent changes and rebuild the paper | [Velocity v1](benchmarks/manuscript/README.md) · [Plan](docs/manuscript-plan.md) |
+| [Complete manuscript](https://github.com/leejjoon/astro-paper-orchestra/issues/11) | Correct a source, review dependent changes and rebuild the paper | [Pilot plan](docs/manuscript-plan.md) |
 
 ## Experiments and development
 
-- [Velocity pilot results](results/manuscript-velocity.md) cover a correction,
-  recovery of the approved draft and a separate rebuild.
-
 - [Historical outline results](results/README.md) summarize 870 distinct attempts
   across multiple experiments. The public CSV contains aggregate counts.
+- [Velocity pilot results](results/manuscript-velocity.md) cover the source
+  correction, draft recovery and rebuild.
 - [Extension guide](CONTRIBUTING.md) describes the suite interface, versioning,
   example artifacts and publication checks.
 - [Optional live adapter](adapters/scicollab/README.md) contains the original

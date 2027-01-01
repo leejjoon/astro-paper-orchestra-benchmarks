@@ -3,7 +3,7 @@
 import hashlib
 import re
 
-from ..__main__ import fingerprint
+from .. import fingerprint
 from .experiment import inputs
 
 # Hand-computed from the exposure sheet. The adapter never reads this key.
@@ -80,6 +80,32 @@ def row_checks(record, expected):
     }
 
 
+def rendered_science(text):
+    # Poppler extracts this fixed AASTeX table in column order. Bind the
+    # estimates to both the prose sentences and their positions in the table.
+    estimates = [f"{v} ± {e} m/s" for v, e in AFTER]
+    for (sample, method, status), estimate in zip(LABELS, estimates, strict=True):
+        sentence = (
+            f"For {sample}, the {method} estimate of Velocity shift was "
+            f"{estimate} (standard error, {status})."
+        )
+        if text.count(sentence) != 1 or text.count(estimate) != 2:
+            return False
+    table = (
+        "Sample Target Comparison Target Method Fixed calibration Fixed calibration "
+        "Drift correction Estimate "
+        + " ".join(estimates)
+        + " Uncertainty type standard error standard error standard error "
+        "Status provisional provisional current"
+    )
+    return (
+        table in text
+        and all(x in text for x in (TONE, QUALIFIED, LIMIT))
+        and "We detected a planet." not in text
+        and all(f"{v} ± {e} m/s" not in text for v, e in BEFORE if (v, e) not in AFTER)
+    )
+
+
 def evaluate_pair(artifact):
     a, b = artifact["approved"], artifact["revised"]
     stale, reader = artifact["stale"], artifact["rebuilt"]
@@ -112,6 +138,8 @@ def evaluate_pair(artifact):
             ),
             "decisions": a["decisions"]["accepted"] == ["tone"]
             and a["decisions"]["rejected"] == ["spacing"]
+            and a["decisions"]["deferred"] == []
+            and decisions["rejected"] == decisions["deferred"] == []
             and decisions["input_sha256"] == sha(a["tex"])
             and sorted(decisions["accepted"]) == sorted(f"line-{i}" for i in changed),
             "only_dependencies": len(original) == len(updated)
@@ -120,6 +148,7 @@ def evaluate_pair(artifact):
             "questions": isinstance(questions, dict)
             and list(questions.values())
             == ["Can the comparison star be treated as stable across both nights?"]
+            and a["decisions"]["resolved"] == decisions["resolved"] == []
             and questions == decisions["open_questions"] == reader["questions"],
             "rollback": artifact["recovered"] is True,
             "replacement": a["plot_sha256"] != b["plot_sha256"] == reader["plot_sha256"]
@@ -129,10 +158,7 @@ def evaluate_pair(artifact):
             and reader["figure_in_log"] is True
             and "Figure 1." in pdf
             and "Table 1." in pdf,
-            "rendered_science": all(pdf.count(f"{v} ± {e} m/s") == 2 for v, e in AFTER)
-            and all(x in pdf for x in (TONE, QUALIFIED, LIMIT))
-            and "We detected a planet." not in pdf
-            and all(f"{v} ± {e} m/s" not in pdf for v, e in BEFORE if (v, e) not in AFTER),
+            "rendered_science": rendered_science(pdf),
             "reader_trace": trace["id"] == residual["id"]
             and trace["line"] == residual["line"]
             and trace["source"] == b["log"].splitlines()[trace["line"] - 1],
@@ -142,7 +168,7 @@ def evaluate_pair(artifact):
 
 
 class ManuscriptSuite:
-    version = 1
+    version = 2
 
     def cases(self):
         return ("correction",)

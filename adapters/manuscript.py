@@ -11,7 +11,7 @@ import sys
 import time
 from pathlib import Path
 
-from benchmarks.__main__ import fingerprint
+from benchmarks import fingerprint
 from benchmarks.manuscript.experiment import SEED, inputs, reduce_visits
 
 
@@ -29,7 +29,7 @@ def digest(path):
 
 
 def command(*args, cwd=None):
-    return subprocess.check_output(args, cwd=cwd, text=True).strip()
+    return subprocess.check_output(args, cwd=cwd, encoding="utf-8").strip()
 
 
 def version(root):
@@ -69,7 +69,10 @@ class Trial:
                 ),
                 "tex": command("pdflatex", "--version").splitlines()[0],
                 "bibtex": command("bibtex", "--version").splitlines()[0],
-                "model_calls": 0,
+                "pdftotext": subprocess.check_output(
+                    ["pdftotext", "-v"], stderr=subprocess.STDOUT, encoding="utf-8"
+                ).splitlines()[0],
+                "inference": "scripted inputs, requests unmetered",
                 "author": "scripted",
             },
         )
@@ -102,7 +105,7 @@ class Trial:
             env=self.env,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
-            text=True,
+            encoding="utf-8",
             timeout=240,
         )
         log = self.root / f"{len(self.records):02d}-{name}.txt"
@@ -126,7 +129,7 @@ class Trial:
         return result.stdout
 
     def register(self, label, results):
-        lines = self.log.read_text().splitlines()
+        lines = self.log.read_text(encoding="utf-8").splitlines()
         for i, line in enumerate(lines):
             if not line.startswith("| Velocity shift |") or "superseded" in line:
                 continue
@@ -135,7 +138,7 @@ class Trial:
             value, error = results[sample]
             fields[3], fields[6] = f" {value} ", f" {error} "
             lines[i] = "|".join(fields)
-        self.log.write_text("\n".join(lines) + "\n")
+        self.log.write_text("\n".join(lines) + "\n", encoding="utf-8")
         plot = self.root / label
         script = self.study / "figures/plot_velocity.py"
         subprocess.run([sys.executable, "-B", script, self.log, plot], env=self.env, check=True)
@@ -177,9 +180,9 @@ class Trial:
         panel = figure["figures"]["velocity.pdf"]
         review = read(folder / "final_refined_paper_review.json")
         return {
-            "tex": draft.read_text(),
+            "tex": draft.read_text(encoding="utf-8"),
             "measurements": read(self.work / "materials.json")["measurements"],
-            "log": (folder / "sources/log.md").read_text(),
+            "log": (folder / "sources/log.md").read_text(encoding="utf-8"),
             "panels": panel["panels"],
             "plot_sha256": digest(folder / "figures/velocity.pdf"),
             "figure_issues": figure["issues"] + panel["issues"],
@@ -190,14 +193,14 @@ class Trial:
 
     def run(self):
         files = inputs()
-        (self.root / "observations.csv").write_text(files["observations.csv"])
+        (self.root / "observations.csv").write_text(files["observations.csv"], encoding="utf-8")
         self.step("init", "--materials", self.study / "raw_materials", "--cutoff", "2026-01")
         shutil.copy(self.study / "writing/template.tex", self.latex)
         shutil.copy(self.study / "writing/literature_passages.json", self.work / "raw_materials")
         shutil.copy(self.study / "outline.json", self.work)
         self.register("initial", reduce_visits(files, False))
         self.write()
-        base = self.raw.read_text()
+        base = self.raw.read_text(encoding="utf-8")
         response = read(self.study / "revisions/findings.json")
         # First round approves an unrelated editorial change. The correct draft
         # already contains the qualified science statement.
@@ -221,7 +224,7 @@ class Trial:
         )
         original = inventory(old)
 
-        (self.root / "correction.csv").write_text(files["correction.csv"])
+        (self.root / "correction.csv").write_text(files["correction.csv"], encoding="utf-8")
         self.register("corrected", reduce_visits(files, True))
         blocked = self.step("apply-revisions", "--review", pending, expected=1)
         self.step("review-outline")
@@ -237,7 +240,7 @@ class Trial:
         stale["warnings"] = read(self.latex / "prior_review.json")["measurements"]
         self.relink(approved["measurements"])
         self.write()
-        fixes = self.changes(base, self.raw.read_text())
+        fixes = self.changes(base, self.raw.read_text(encoding="utf-8"))
         token = self.propose(
             "dependent", {"complete": True, "findings": fixes, "questions": []}, copy
         )
@@ -300,7 +303,7 @@ class Trial:
                     "reason": "Update the estimate or its evidence link.",
                     "evidence": {
                         "source": "log",
-                        "quote": self.log.read_text().splitlines()[row["line"] - 1],
+                        "quote": self.log.read_text(encoding="utf-8").splitlines()[row["line"] - 1],
                     },
                 }
             )
@@ -338,13 +341,17 @@ def inventory(folder):
 
 def rebuild(packet, reader):
     """Second-reader procedure. Run only on a trusted, inspected source packet."""
+    if packet.is_symlink() or any(p.is_symlink() for p in packet.rglob("*")):
+        raise ValueError("Handoff must be self-contained")
+    for path in packet.rglob("*"):
+        if (
+            path.suffix in {".aux", ".bbl", ".blg", ".log", ".pdf"}
+            and path != packet / "figures/velocity.pdf"
+        ):
+            raise ValueError("Build products in source packet")
     data = read(packet / "manifest.json")
     if data.get("schemaVersion") != 1 or inventory(packet) != data.get("files"):
         raise ValueError("Handoff files changed or missing")
-    if any(p.is_symlink() for p in packet.rglob("*")):
-        raise ValueError("Handoff must be self-contained")
-    if any(p.suffix in {".aux", ".bbl", ".pdf", ".log"} for p in packet.iterdir()):
-        raise ValueError("Build products in source packet")
     shutil.copytree(packet, reader)
     job = "final_refined_paper"
     env = os.environ.copy()
@@ -370,9 +377,9 @@ def rebuild(packet, reader):
                 stderr=subprocess.STDOUT,
             )
     text = " ".join(command("pdftotext", job + ".pdf", "-", cwd=reader).split())
-    log = (reader / (job + ".log")).read_text(errors="replace")
-    aux = (reader / (job + ".aux")).read_text()
-    biblog = (reader / (job + ".blg")).read_text(errors="replace")
+    log = (reader / (job + ".log")).read_text(encoding="utf-8", errors="replace")
+    aux = (reader / (job + ".aux")).read_text(encoding="utf-8")
+    biblog = (reader / (job + ".blg")).read_text(encoding="utf-8", errors="replace")
     unresolved = [
         line
         for line in log.splitlines()
@@ -396,8 +403,11 @@ def rebuild(packet, reader):
         for m in read(reader / "materials.json")["measurements"]
         if m["method"] == "Drift correction"
     ]
-    line = (reader / "sources/log.md").read_text().splitlines()[record["line"] - 1]
-    files = {name: (reader / name).read_text() for name in ("observations.csv", "correction.csv")}
+    line = (reader / "sources/log.md").read_text(encoding="utf-8").splitlines()[record["line"] - 1]
+    files = {
+        name: (reader / name).read_text(encoding="utf-8")
+        for name in ("observations.csv", "correction.csv")
+    }
     value, error = reduce_visits(files, True)["Residual"]
     expected = f"| Velocity shift | Drift correction | {value} | m/s | Target | {error} | standard error | current |"
     claim = (
@@ -410,7 +420,7 @@ def rebuild(packet, reader):
     decisions = read(reader / "decisions.json")
     if (
         line != expected
-        or claim not in tex.read_text()
+        or claim not in tex.read_text(encoding="utf-8")
         or [record["value"], record["uncertainty"]] != [value, error]
         or digest(tex) != decisions["output_sha256"]
         or f"{value} ± {error} m/s" not in text.replace("−", "-")

@@ -3,6 +3,8 @@
 from dataclasses import dataclass
 from typing import Protocol
 
+from .manuscript.suite import ManuscriptSuite
+
 
 class Suite(Protocol):
     version: int
@@ -37,6 +39,7 @@ def registered() -> dict[str, Suite]:
 
     return {
         "materials.inventory": MaterialsSuite(),
+        "manuscript.velocity": ManuscriptSuite(),
         "outline.short": OutlineSuite(),
         "outline.extended": OutlineSuite(extended=True),
     }

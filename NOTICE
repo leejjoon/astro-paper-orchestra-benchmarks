@@ -10,3 +10,6 @@ paths, fixtures and documentation were adapted for standalone evaluation.
 The outline evidence helpers include portions of methods/claims.py,
 methods/materials.py, methods/evidence.py and utils/factcheck.py. The
 manuscript plan is adapted from the project's design document 08.
+
+The velocity manuscript fixture adapts synthetic text, measurements and
+review examples from design/examples/velocity in Astro Paper Orchestra.

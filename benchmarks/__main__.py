@@ -1,16 +1,11 @@
 """List evaluation stages, export synthetic inputs or grade one candidate offline."""
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
 
+from . import fingerprint
 from .catalog import STAGES, registered
-
-
-def fingerprint(files):
-    payload = json.dumps(files, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
 def main(argv=None):

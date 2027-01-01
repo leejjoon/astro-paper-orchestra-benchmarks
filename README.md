@@ -2,7 +2,8 @@
 
 How well can a researcher trace a manuscript back to the observations, calculations
 and papers behind it? This repository evaluates the [Astro Paper Orchestra workflow](https://github.com/leejjoon/astro-paper-orchestra/issues/2)
-one stage at a time and, eventually, as a complete manuscript.
+one stage at a time. The [velocity pilot](benchmarks/manuscript/README.md)
+follows one manuscript through a source correction and a fresh build from a source packet.
 
 **Available today** · Four inventory cases and thirteen outline trials, including
 one repeat. The common commands export synthetic inputs and score saved JSON
@@ -18,6 +19,7 @@ a fresh directory and evaluate the included example.
 python3 -m benchmarks list
 python3 -m benchmarks export outline.extended band runs/band
 python3 -m benchmarks score outline.extended band tests/fixtures/band.json
+python3 -m benchmarks score manuscript.velocity correction tests/fixtures/manuscript.json
 python3 -m benchmarks score materials.inventory velocity tests/fixtures/materials.json
 python3 -m unittest discover -s tests -b
 ```
@@ -51,6 +53,8 @@ as available.
 
 - [Historical outline results](results/README.md) summarize 870 distinct attempts
   across multiple experiments. The public CSV contains aggregate counts.
+- [Velocity pilot results](results/manuscript-velocity.md) cover the source
+  correction, draft recovery and rebuild.
 - [Extension guide](CONTRIBUTING.md) describes the suite interface, versioning,
   example artifacts and publication checks.
 - [Optional live adapter](adapters/scicollab/README.md) contains the original

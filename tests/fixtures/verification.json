@@ -1,0 +1,12 @@
+{
+  "inputs_sha256": "7db629386845d014526333d4a53900faceac9e8ad2c22ba2928e2d2c720276b2",
+  "factcheck": [],
+  "citecheck": [
+    {"line": 7, "key": "Method", "verdict": "not_supported", "numbers_not_in_paper": ["7.3"]},
+    {"line": 12, "key": "Method", "verdict": "supported"},
+    {"line": 13, "key": "Alternative", "verdict": "supported"},
+    {"line": 14, "key": "Alternative", "verdict": "supported"},
+    {"line": 15, "key": "Test", "verdict": "supported"},
+    {"line": 16, "key": "Test", "verdict": "supported"}
+  ]
+}

@@ -34,12 +34,20 @@ STAGES = {
 
 
 def registered() -> dict[str, Suite]:
+    from .literature.suite import LiteratureSuite
     from .materials.suite import MaterialsSuite
     from .outline.suite import OutlineSuite
+    from .related_work.suite import AttributionSuite
+    from .related_work.synthesis import SynthesisSuite
+    from .verification.suite import VerificationSuite
 
     return {
         "materials.inventory": MaterialsSuite(),
         "manuscript.velocity": ManuscriptSuite(),
         "outline.short": OutlineSuite(),
         "outline.extended": OutlineSuite(extended=True),
+        "literature.discovery": LiteratureSuite(),
+        "related-work.attribution": AttributionSuite(),
+        "related-work.synthesis": SynthesisSuite(),
+        "verification.sources": VerificationSuite(),
     }
